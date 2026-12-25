@@ -20,25 +20,48 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un torii rouge devant une lune rouge, avec le nom Kimetsu Pandora">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-camp="slayer">
 <canvas id="monde" aria-hidden="true"></canvas>
 <canvas id="scene" aria-hidden="true"></canvas>
 <header>
-  <a href="#nuit" class="marque">Kimetsu Pandora</a>
+  <a href="#nuit" class="marque" data-a="nuit:0">Kimetsu Pandora</a>
+  <button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#nuit" data-a="nuit:1">Les camps</a>
+    <a href="#souffle" data-a="souffle:0.02">Les souffles</a>
+    <a href="#abime" data-a="abime:0.14">Les démons</a>
+    <div class="groupe">
+      <button id="serveur" type="button" aria-expanded="false" aria-controls="activites">Le serveur</button>
+      <div id="activites">
+        <a href="#grades" data-a="grades:0.1066">Les grades</a>
+        <a href="#grades" data-a="grades:0.2459">Le minage</a>
+        <a href="#grades" data-a="grades:0.3852">La forge</a>
+        <a href="#grades" data-a="grades:0.5246">La bourse et l'hôtel de vente</a>
+        <a href="#grades" data-a="grades:0.6639">La pêche et la chasse</a>
+        <a href="#grades" data-a="grades:0.8033">Les escouades</a>
+        <a href="#grades" data-a="grades:0.9426">Quêtes, passe et coffres</a>
+      </div>
+    </div>
+    <a href="#aube" data-a="aube:1">Comment jouer</a>
+  </nav>
   <button id="son" type="button" aria-pressed="false">Allumer le son</button>
+  <a class="bouton discord" href="https://discord.gg/5MHdHw4g5U" target="_blank" rel="noopener">Discord</a>
 </header>
+<div id="fondu" aria-hidden="true"></div>
 <div id="heure" aria-hidden="true"><i></i><b>18 h 40</b></div>
 
 <main>
 <section id="nuit">
   <div class="tableau">
-    <div id="titre"><h1>Kimetsu<br>Pandora</h1><p>La nuit tombe. Avance.</p></div>
+    <div id="titre"><h1>Kimetsu<br>Pandora</h1><p>Le serveur de jeu de rôle Demon Slayer, en français, sur nanos world.</p></div>
+    <a id="defile" href="#nuit" data-a="nuit:0.3">Fais défiler pour entrer</a>
     <p class="voix" data-de=".20" data-a=".40">Le Corps recrute.</p>
     <p class="voix" data-de=".46" data-a=".66">Les démons aussi.</p>
-    <p class="voix" data-de=".72" data-a=".89">Le chemin se sépare ici.</p>
-    <div id="camp" role="group" aria-label="Choisis ton camp">
+    <p class="voix" data-de=".72" data-a=".89">Pourfendeur ou démon ?</p>
+    <div id="camp" role="group" aria-labelledby="c-titre">
+      <h2 id="c-titre">Choisis ton camp</h2>
       <button type="button" class="moitie" data-choix="slayer" aria-pressed="false"><strong>Pourfendeur</strong><span>Une lame, un souffle, tenir jusqu'à l'aube.</span></button>
       <button type="button" class="moitie" data-choix="demon" aria-pressed="false"><strong>Démon</strong><span>Dévorer, se recoudre, craindre le soleil.</span></button>
     </div>
@@ -52,25 +75,43 @@
   </div>
 </section>
 
-<section id="grades" aria-label="Les grades">
-  <div class="tableau"><p id="g-nom">Mizunoto</p></div>
+<section id="abime" aria-label="Le côté des démons">
+  <div class="tableau">
+    <p class="voix" data-de=".03" data-a=".25">De l'autre côté,<br>la nuit a faim.</p>
+    <p class="voix" data-de=".27" data-a=".46">Ta chair se recoud.</p>
+    <p class="voix" data-de=".48" data-a=".68">Ton sang devient une arme.<small>Lacération carmin, Fauchage sanglant, Chant du gouffre, Éclipse rouge</small></p>
+    <p class="voix" data-de=".70" data-a=".90">Dévore, et rejoins les Lunes.</p>
+  </div>
+</section>
+
+<section id="grades" aria-label="Ce qu'on fait sur le serveur">
+  <div class="tableau">
+    <article class="porte"><h2>Monte en grade</h2><p>De Mizunoto à Hashira chez les pourfendeurs. De démon errant à Lune Supérieure chez les démons.</p></article>
+    <article class="porte"><h2>Mine</h2><p>Charbon, fer, or, rubis, pandorium. Ta pioche évolue avec ton niveau de mineur.</p></article>
+    <article class="porte"><h2>Forge</h2><p>Fonds tes minerais en lingots, puis fabrique tes pioches et tes armes.</p></article>
+    <article class="porte"><h2>Fais bouger les prix</h2><p>Ici, ce sont les joueurs qui font monter et baisser les cours. Vends à la bourse ou à l'hôtel de vente.</p></article>
+    <article class="porte"><h2>Pêche et chasse</h2><p>Des métiers à part entière, chacun avec son expérience et ses niveaux.</p></article>
+    <article class="porte"><h2>Forme ton escouade</h2><p>Invite tes alliés et partagez une base commune.</p></article>
+    <article class="porte"><h2>Reviens chaque semaine</h2><p>Quêtes, succès, titres, passe de saison. Et un coffre chaque lundi, selon ton activité.</p></article>
+  </div>
 </section>
 
 <section id="aube" aria-labelledby="a-titre">
   <div class="tableau">
     <h2 id="a-titre">Tu as tenu la nuit</h2>
     <p id="a-texte">Demain soir, tout recommence. Il manque quelqu'un dans les rangs.</p>
-    <p class="actions"><a class="bouton" href="https://discord.gg/5MHdHw4g5U" target="_blank" rel="noopener">Rejoindre le Discord</a><a class="second" href="https://store.steampowered.com/search/?term=nanos+world" target="_blank" rel="noopener">Installer nanos world</a><a class="second" href="#nuit">Revivre la nuit</a></p>
-    <p class="note">En jeu, cherche Kimetsu Pandora dans la liste des serveurs.</p>
+    <ol class="etapes"><li>Installe nanos world depuis Steam.</li><li>Rejoins le Discord pour les nouvelles et l'aide.</li><li>En jeu, cherche Kimetsu Pandora dans la liste des serveurs.</li></ol>
+    <p class="actions"><a class="bouton" href="https://discord.gg/5MHdHw4g5U" target="_blank" rel="noopener">Rejoindre le Discord</a><a class="second" href="https://store.steampowered.com/search/?term=nanos+world" target="_blank" rel="noopener">Installer nanos world</a><a class="second" href="#nuit" data-a="nuit:0">Revivre la nuit</a></p>
+    
   </div>
   <footer>Serveur de fans non officiel, inspiré de Demon Slayer : Kimetsu no Yaiba, de Koyoharu Gotouge. Non affilié à Shueisha, Aniplex, ufotable ni nanos world.</footer>
 </section>
 </main>
 <div id="entaille" aria-hidden="true"><div><span lang="ja"></span></div><div><span lang="ja"></span></div><i></i></div>
 <script src="three.min.js"></script>
-<script src="monde.js"></script>
-<script src="scene.js"></script>
-<script src="son.js"></script>
-<script src="page.js"></script>
+<script src="monde.js?v=3"></script>
+<script src="scene.js?v=3"></script>
+<script src="son.js?v=3"></script>
+<script src="page.js?v=3"></script>
 </body>
 </html>

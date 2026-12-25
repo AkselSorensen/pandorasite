@@ -13,7 +13,7 @@ sudo cp /var/www/pandorasite/Caddyfile /etc/caddy/Caddyfile
 sudo systemctl restart caddy
 ```
 
-Caddy crée et renouvelle le certificat HTTPS tout seul. Pour un nom de domaine, remplacer l'adresse en première ligne du `Caddyfile`, puis refaire les deux dernières commandes.
+Caddy crée et renouvelle le certificat HTTPS tout seul. Pour un nom de domaine, remplacer l'adresse en première ligne du `Caddyfile` et dans les balises `og:` de `site/index.html`, puis refaire les deux dernières commandes.
 
 ## Mettre à jour
 

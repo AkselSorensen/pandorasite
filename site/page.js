@@ -18,9 +18,9 @@
 
   function voie(v, hit) {
     if (v[0] === way) return
-    way = v[0]; $('s-nom').textContent = v[2]; $('s-titre').textContent = v[3]; again($('s-nom')); document.documentElement.style.setProperty('--souffle', v[4]); Scene.voie(v[0]); Monde.teinte(v[4], hit)
+    way = v[0]; $('s-nom').textContent = v[2]; $('s-titre').textContent = v[3]; again($('s-nom')); document.documentElement.style.setProperty('--souffle', v[4]); Monde.teinte(v[4], hit)
     for (const b of $('s-choix').children) b.setAttribute('aria-pressed', b.dataset.id === way)
-    if (hit) { Son.lame(); for (let i = 0; i < 9; i++) { const p = (k) => [.16 + .66 * k, .40 + Math.sin(k * 3.1) * .22]; setTimeout(() => Scene.trait(...p(i / 9), ...p((i + 1) / 9), .9), i * 24) } }
+    if (hit) Son.lame()
   }
   function choose(next, cut) {
     camp = next; step = -1; document.body.dataset.camp = camp; order = camp === 'demon' ? [VOIES[7], ...VOIES.slice(0, 7)] : VOIES
@@ -33,7 +33,7 @@
     e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); Son.lame()
     setTimeout(() => { way = ''; voie(order[0], true); jump($('souffle').offsetTop + 2) }, calm ? 0 : 300)
   }
-  for (const b of document.querySelectorAll('.moitie')) { b.onclick = () => choose(b.dataset.choix, true); b.onpointerenter = () => Scene.voie(b.dataset.choix === 'demon' ? 'demon' : 'eau') }
+  for (const b of document.querySelectorAll('.moitie')) b.onclick = () => choose(b.dataset.choix, true)
 
   // ── Le défilement pousse la caméra et fait tourner l'horloge, de 18 h 40 à 6 h 12 ──
   const progress = (e) => { const r = e.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }, enter = (e) => clamp(1 - e.getBoundingClientRect().top / innerHeight)

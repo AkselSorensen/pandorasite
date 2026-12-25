@@ -1,0 +1,5 @@
+vps-3cd22a47.vps.ovh.net {
+	root * /var/www/pandorasite/site
+	encode gzip
+	file_server
+}

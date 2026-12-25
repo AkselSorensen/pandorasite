@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kimetsu Pandora</title>
+<meta name="claude:search" content="Page d'accueil immersive en 3D de Kimetsu Pandora, un serveur de rôle nanos world inspiré de Demon Slayer. Le défilement fait avancer la caméra : on passe sous un torii géant face à la lune rouge, on suit un chemin de portes, on choisit pourfendeur ou démon, un sabre change de couleur selon le souffle, puis on gravit l'escalier des grades jusqu'au lever du soleil.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Serveur de rôle nanos world. Deux camps, un sabre, une nuit à tenir jusqu'à l'aube.">
+<meta name="theme-color" content="#0b0408">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-camp="slayer">
+<canvas id="monde" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <a href="#nuit" class="marque">Kimetsu Pandora</a>
+  <button id="son" type="button" aria-pressed="false">Allumer le son</button>
+</header>
+<div id="heure" aria-hidden="true"><i></i><b>18 h 40</b></div>
+
+<main>
+<section id="nuit">
+  <div class="tableau">
+    <div id="titre"><h1>Kimetsu<br>Pandora</h1><p>La nuit tombe. Avance.</p></div>
+    <p class="voix" data-de=".20" data-a=".40">Le Corps recrute.</p>
+    <p class="voix" data-de=".46" data-a=".66">Les démons aussi.</p>
+    <p class="voix" data-de=".72" data-a=".89">Le chemin se sépare ici.</p>
+    <div id="camp" role="group" aria-label="Choisis ton camp">
+      <button type="button" class="moitie" data-choix="slayer" aria-pressed="false"><strong>Pourfendeur</strong><span>Une lame, un souffle, tenir jusqu'à l'aube.</span></button>
+      <button type="button" class="moitie" data-choix="demon" aria-pressed="false"><strong>Démon</strong><span>Dévorer, se recoudre, craindre le soleil.</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="souffle" aria-labelledby="s-nom">
+  <div class="tableau">
+    <div class="fiche"><h2 id="s-nom">Souffle de l'Eau</h2><p id="s-titre">Le souffle fluide</p></div>
+    <div id="s-choix" role="group" aria-label="Voies"></div>
+  </div>
+</section>
+
+<section id="grades" aria-label="Les grades">
+  <div class="tableau"><p id="g-nom">Mizunoto</p></div>
+</section>
+
+<section id="aube" aria-labelledby="a-titre">
+  <div class="tableau">
+    <h2 id="a-titre">Tu as tenu la nuit</h2>
+    <p id="a-texte">Demain soir, tout recommence. Il manque quelqu'un dans les rangs.</p>
+    <p class="actions"><a class="bouton" href="https://discord.gg/5MHdHw4g5U" target="_blank" rel="noopener">Rejoindre le Discord</a><a class="second" href="https://store.steampowered.com/search/?term=nanos+world" target="_blank" rel="noopener">Installer nanos world</a><a class="second" href="#nuit">Revivre la nuit</a></p>
+    <p class="note">En jeu, cherche Kimetsu Pandora dans la liste des serveurs.</p>
+  </div>
+  <footer>Serveur de fans non officiel, inspiré de Demon Slayer : Kimetsu no Yaiba, de Koyoharu Gotouge. Non affilié à Shueisha, Aniplex, ufotable ni nanos world.</footer>
+</section>
+</main>
+<div id="entaille" aria-hidden="true"><div><span lang="ja"></span></div><div><span lang="ja"></span></div><i></i></div>
+<script src="three.min.js"></script>
+<script src="monde.js"></script>
+<script src="scene.js"></script>
+<script src="son.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

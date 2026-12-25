@@ -43,10 +43,10 @@
   const progress = (e) => { const r = e.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }, enter = (e) => clamp(1 - e.getBoundingClientRect().top / innerHeight)
   const bell = (x, a, b, k) => clamp(Math.min(x - a, b - x) / ((b - a) * k)), timed = (q) => [...document.querySelectorAll(q)].map((v) => [v, v.closest('section'), +v.dataset.de, +v.dataset.a]), voices = timed('.voix'), panels = timed('.temps'), cards = [...document.querySelectorAll('.don')]
   const number = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')
-  // Mêmes repères que monde.js : onze torii, un tous les 17 m. Les cinq premiers pour les grades, les six autres pour les activités :
+  // Mêmes repères que monde.js : quatorze torii, un tous les 17 m. Les cinq premiers pour les grades, les neuf autres pour les activités :
   // la caméra ralentit devant chaque blason, puis le traverse. Renvoie la position dans l'escalier, de 0 à 1.
-  const STOP = 10.5, GOAL = -(11 * 17 + 6) + 8, ease = (x) => x * x * x * (x * (6 * x - 15) + 10), stop = (i) => -(6 + i) * 17 + STOP
-  const stair = (climb, tour, dawn) => { const f = tour * 5, i = Math.min(4, Math.floor(f)), z = tour <= 0 ? 5 + (stop(0) - 5) * climb : dawn > 0 ? stop(5) + (GOAL - stop(5)) * dawn : stop(i) + (stop(i + 1) - stop(i)) * ease(f - i); return (5 - z) / (5 - GOAL) }
+  const STOP = 10.5, GOAL = -(14 * 17 + 6) + 8, ease = (x) => x * x * x * (x * (6 * x - 15) + 10), stop = (i) => -(6 + i) * 17 + STOP
+  const stair = (climb, tour, dawn) => { const f = tour * 8, i = Math.min(7, Math.floor(f)), z = tour <= 0 ? 5 + (stop(0) - 5) * climb : dawn > 0 ? stop(8) + (GOAL - stop(8)) * dawn : stop(i) + (stop(i + 1) - stop(i)) * ease(f - i); return (5 - z) / (5 - GOAL) }
   let asked = false
   function read() {
     asked = false

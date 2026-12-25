@@ -32,8 +32,9 @@ Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche �
 - `index.html` : la page et ses textes, avec le lien Discord à la fin. `style.css` : l'apparence.
 - `page.js` : le défilement, les pouvoirs (`POUVOIRS`), les grades et leur XP (`GRADES`, repris de `Shared/Ranks.lua` du jeu). Barre de navigation : `data-a="section:position"` dans `index.html`.
 - `monde.js` : la 3D (three.js 0.160.0, licence MIT dans `three.LICENSE.txt`), entièrement générée par le code.
-- `scene.js` : les pétales. `son.js` : le son, fabriqué en direct.
+- `scene.js` : les pétales. `son.js` : la musique et les bruitages. `assets/theme.mp3`, « La nuit tient », est un thème original écrit et synthétisé par `outils/theme.py` : le site peut l'utiliser librement.
 - Blasons (`<symbol id="k-…">` en haut de `index.html`) : dessinés par `outils/kamon.py` (`pip install shapely opencv-python-headless`), qui écrit `kamon.svg`. La page les affiche en petit et `monde.js` les fait brûler dans la 3D.
+- Cosmétiques et marché noir : sabres et masques en 3D, modelés dans `monde.js` (`mask()`, `skin()`).
 - Activités, Piliers, Lunes et raretés : textes et chiffres dans `index.html`. S'ils changent dans le jeu, les changer ici aussi.
 - `assets/nuit.webp` remplace la 3D quand WebGL n'est pas disponible.
 - Polices : Shippori Mincho, Yuji Boku, Zen Kaku Gothic New (licence OFL).

@@ -102,6 +102,17 @@ fin=shape((66,-22),(84,-20),(82,-2),(68,6),(70,-4),(68,-12),(66,-22)); fish=U([b
 # Coffre
 lid=shape((-60,-8),(-60,-52),(-34,-58),(0,-58),(34,-58),(60,-52),(60,-8))&box(-60,-58,60,-8); base=box(-60,-1,60,54); band=lambda x:box(x-2.4,-60,x+2.4,56); lock=U([box(-13,-18,13,20)]); key=U([C(4.6,0,-3),box(-2,-3,2,11)])
 K['coffre']=U([(U([lid,base])-U([band(-36),band(-24),band(36),band(24)])-lock.buffer(J*.8)),lock-key])
+# Faux et lance croisées
+manche=box(-4.4,-60,4.4,82); faux_=U([box(-4.4,-66,4.4,82),ribbon(bez((-7,-62),(16,-80),(50,-70),(66,-30)),lambda t:22*(1-t)**.8+.4)]); fer=shape((0,-90),(7,-74),(12,-62),(6,-44),(3,-41),(-3,-41),(-6,-44),(-12,-62),(-7,-74),(0,-90))-LineString([(0,-74),(0,-52)]).buffer(1.5); lance_=U([box(-4,-40,4,82),fer,box(-12,-37,12,-31)])
+a1=tr(rot(lance_,-40,origin=O),-2,0); a2=tr(rot(faux_,34,origin=O),-4,2); K['classe']=U([a1-a2.buffer(J*.8),a2])&C(85)
+# Haori
+h=Polygon([(0,-60),(18,-60),(82,-40),(76,18),(46,14),(44,0),(48,64),(0,64)]); h=h-Polygon([(0,-62),(13,-62),(3,-20),(3,66),(0,66)])-ribbon([(20,-62),(9,-16),(9,66)],lambda t:3.4)-box(-1,46,60,50)-LineString([(43,-46),(45,2)]).buffer(1.8)-U([Polygon([(x,62),(x+5.5,53),(x+11,62)]) for x in (12,23,34)])-ribbon([(69,-46),(65,18)],lambda t:3.4)
+K['tenue']=U([h,sc(h,-1,1,origin=O)]); K['tenue']=tr(K['tenue'],0,-1)
+# Masque de renard
+f=shape((0,-34),(-10,-38),(-18,-40),(-24,-38),(-34,-58),(-46,-74),(-60,-82),(-64,-56),(-64,-34),(-56,-10),(-54,16),(-34,40),(-18,56),(-10,72),(-4,76),(0,76))
+f=f-shape((-52,-62),(-42,-52),(-36,-42),(-32,-34),(-40,-32),(-46,-26),(-50,-20),(-55,-34),(-55,-48),(-52,-62))-shape((-44,-6),(-34,-14),(-20,-8),(-9,10),(-22,12),(-36,8),(-44,-6))-U([ribbon([(-46+a,18+b),(-34+a,24+b),(-22+a,26+b)],lambda t:4.2*(1-t)+.6) for a,b in ((0,2),(6,13),(13,24))])
+f=f-shape((0,-28),(-7,-20),(-7,-8),(0,2)); f=f-shape((0,52),(-5,53),(-9,56),(-8,60),(-5,65),(-2,66),(0,66))
+K['masque']=tr(U([f,sc(f,-1,1,origin=O),box(-.6,4,.6,50)]),0,2)
 # Emblème du serveur, retracé
 im=cv2.imread(__file__.replace('kamon.py','embleme.webp'),cv2.IMREAD_UNCHANGED)[:,:,3]; im=cv2.GaussianBlur(cv2.resize(im,None,fx=6,fy=6,interpolation=cv2.INTER_CUBIC),(0,0),5); _,th=cv2.threshold(im,127,255,0); cs,hi=cv2.findContours(th,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE); pol=Polygon()
 for c,h in zip(cs,hi[0]):

@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un torii rouge devant une lune rouge, avec le nom Kimetsu Pandora">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-camp="slayer">
 <canvas id="monde" aria-hidden="true"></canvas>
@@ -31,7 +31,7 @@
   <nav id="menu" aria-label="Navigation">
     <a href="#nuit" data-a="nuit:1">Les camps</a>
     <a href="#souffle" data-a="souffle:0.02">Les souffles</a>
-    <a href="#abime" data-a="abime:0.14">Les démons</a>
+    <a href="#abime" data-a="abime:0.07">Les démons</a>
     <div class="groupe">
       <button id="serveur" type="button" aria-expanded="false" aria-controls="activites">Le serveur</button>
       <div id="activites">
@@ -72,16 +72,18 @@
 <section id="souffle" aria-labelledby="s-nom">
   <div class="tableau">
     <div class="fiche"><h2 id="s-nom">Souffle de l'Eau</h2><p id="s-titre">Le souffle fluide</p></div>
-    <div id="s-choix" role="group" aria-label="Voies"></div>
+    <div id="s-choix" class="choix" role="group" aria-label="Voies"></div>
   </div>
 </section>
 
 <section id="abime" aria-label="Le côté des démons">
   <div class="tableau">
-    <p class="voix" data-de=".03" data-a=".25">De l'autre côté,<br>la nuit a faim.</p>
-    <p class="voix" data-de=".27" data-a=".46">Ta chair se recoud.</p>
-    <p class="voix" data-de=".48" data-a=".68">Ton sang devient une arme.<small>Lacération carmin, Fauchage sanglant, Chant du gouffre, Éclipse rouge</small></p>
-    <p class="voix" data-de=".70" data-a=".90">Dévore, et rejoins les Lunes.</p>
+    <p class="voix" data-de=".01" data-a=".13">De l'autre côté,<br>la nuit a faim.</p>
+    <p class="voix" data-de=".14" data-a=".26">Pas de sabre.<br>Ton sang est ton arme.</p>
+    <div id="pouvoirs">
+      <div class="fiche"><h2 id="d-nom">Lacération carmin</h2><p id="d-texte"></p></div>
+      <div id="d-choix" class="choix" role="group" aria-label="Pouvoirs sanguinaires"></div>
+    </div>
   </div>
 </section>
 
@@ -110,9 +112,9 @@
 </main>
 <div id="entaille" aria-hidden="true"><div><span lang="ja"></span></div><div><span lang="ja"></span></div><i></i></div>
 <script src="three.min.js"></script>
-<script src="monde.js?v=4"></script>
-<script src="scene.js?v=4"></script>
-<script src="son.js?v=4"></script>
-<script src="page.js?v=4"></script>
+<script src="monde.js?v=5"></script>
+<script src="scene.js?v=5"></script>
+<script src="son.js?v=5"></script>
+<script src="page.js?v=5"></script>
 </body>
 </html>

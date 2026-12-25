@@ -9,12 +9,17 @@
     ['vent', '風', 'Souffle du Vent', 'La tempête incisive', '#4fe0b4'], ['pierre', '岩', 'Souffle de la Pierre', 'Le roc impassible', '#c4ab92'], ['brume', '霞', 'Souffle de la Brume', 'Le voile mouvant', '#b9d2ea'],
     ['insecte', '蟲', "Souffle de l'Insecte", 'Le venin guérisseur', '#b46cff'],
   ]
+  // Shared/Classes.lua, camp des démons
+  const POUVOIRS = [
+    ['血', 'Lacération carmin', 'Tes griffes laissent cinq traînées de sang qui tranchent à distance.'], ['鎌', 'Fauchage sanglant', 'Ton sang se change en faux et moissonne tout autour de toi.'],
+    ['癒', 'Chant du gouffre', "Un chant monte de l'abîme et referme tes blessures."], ['蝕', 'Éclipse rouge', "Tu t'élances, tu retombes, et le ciel éclate en pluie de sang."],
+  ]
   const FINS = { slayer: ['Tu as tenu la nuit', "Demain soir, tout recommence. Il manque quelqu'un dans les rangs."], demon: ['Le soleil se lève. Cours.', "Trouve l'ombre et attends. Demain soir, la nuit sera encore à toi."] }
 
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x) => Math.max(0, Math.min(1, x))
   const again = (e) => { e.classList.remove('change'); void e.offsetWidth; e.classList.add('change') }
   const jump = (y) => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); document.documentElement.style.scrollBehavior = '' }
-  let step = -1, way = '', heart = 0
+  let step = -1, way = '', heart = 0, power = -1
 
   function voie(v, hit) {
     if (v[0] === way) return
@@ -27,6 +32,10 @@
     b.onclick = () => { const s = $('souffle'); scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * (i + .5) / VOIES.length) }; return b
   }))
 
+  const art = (i, loud) => { if (i === power) return; power = i; const [, name, text] = POUVOIRS[i]; $('d-nom').textContent = name; $('d-texte').textContent = text; again($('d-nom')); [...$('d-choix').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); if (loud) Son.tambour(.8) }
+  $('d-choix').append(...POUVOIRS.map(([k, name], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<span lang="ja" aria-hidden="true">${k}</span>${name.split(' ')[0]}` }); b.setAttribute('aria-label', name); b.onclick = () => { const s = $('abime'); scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * (Monde.zone.debut + Monde.zone.pas * (i + .5))) }; return b }))
+  art(0)
+
   // Le camp change la fin de la page, le kanji de la première porte et l'endroit où l'on atterrit : le sabre ou l'abîme.
   function choose(camp, cut) {
     const demon = camp === 'demon'; document.body.dataset.camp = camp
@@ -35,8 +44,8 @@
     if (!cut) return voie(VOIES[0], false)
     const e = $('entaille'); e.style.setProperty('--teinte', demon ? '#7c0a1a' : '#0c3a70'); e.style.setProperty('--angle', `${-Math.atan2(innerHeight * .32, innerWidth) * 57.3}deg`)
     for (const s of e.querySelectorAll('span')) s.textContent = demon ? '鬼' : '殺'
-    e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); Son.lame()
-    setTimeout(() => { if (demon) jump($('abime').offsetTop + innerHeight * .45); else { way = ''; voie(VOIES[0], true); jump($('souffle').offsetTop + 2) } }, calm ? 0 : 300)
+    e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); e.classList.toggle('griffes', demon); demon ? Son.tambour(1) : Son.lame()
+    setTimeout(() => { if (demon) jump($('abime').offsetTop + innerHeight * .45); else { way = ''; voie(VOIES[0], true); jump($('souffle').offsetTop + 2) } read(); if (Monde.now) Object.assign(Monde.now, Monde.vers) }, calm ? 0 : 300)
   }
   for (const b of document.querySelectorAll('.moitie')) b.onclick = () => choose(b.dataset.choix, true)
 
@@ -67,6 +76,7 @@
     for (const [v, part, from, till] of voices) { const x = progress(part); v.style.opacity = bell(x, from, till); v.style.transform = calm ? '' : `scale(${.86 + clamp((x - from) / (till - from)) * .3})` }
     const fork = clamp((walk - .92) / .05); $('camp').style.opacity = fork; $('camp').style.visibility = fork > .05 ? 'visible' : 'hidden'
     if (to.sabre > 0 && to.chute < .1) voie(VOIES[Math.min(VOIES.length - 1, Math.floor(to.sabre * VOIES.length))], true)
+    const blood = (to.abime - Monde.zone.debut) / Monde.zone.pas, seen = clamp(Math.min(blood * 6, (4 - blood) * 6)); $('pouvoirs').style.opacity = seen; $('pouvoirs').style.visibility = seen ? 'visible' : 'hidden'; if (blood >= 0 && blood < 4) art(Math.floor(blood), to.chute === 1)
     // dans l'abîme, on entend un cœur
     const inside = to.chute > .5 && to.monte < .5, thump = () => { Son.tambour(.34); setTimeout(() => Son.tambour(.2), 230) }
     if (inside && !heart) { thump(); heart = setInterval(thump, 1250) } else if (!inside && heart) heart = clearInterval(heart) || 0

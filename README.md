@@ -33,6 +33,7 @@ Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche �
 - `page.js` : le défilement, le choix du camp, les noms des souffles, la barre de navigation (`data-a="section:position"` dans `index.html`).
 - `monde.js` : la 3D (three.js 0.160.0, licence MIT dans `three.LICENSE.txt`), entièrement générée par le code.
 - `scene.js` : les pétales. `son.js` : le son, fabriqué en direct.
+- Les quatre pouvoirs sanguinaires : textes dans `POUVOIRS` (`page.js`), 3D dans `powers()` (`monde.js`).
 - Une activité = un `<article class="porte">` dans `index.html` et un objet 3D dans `monde.js`, dans le même ordre.
 - `assets/nuit.webp` remplace la 3D quand WebGL n'est pas disponible.
 - Polices : Shippori Mincho, Yuji Boku, Zen Kaku Gothic New (licence OFL).

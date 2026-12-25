@@ -3,45 +3,44 @@
 <head>
 <meta charset="utf-8">
 <title>Kimetsu Pandora</title>
-<meta name="claude:search" content="Page d'accueil immersive en 3D de Kimetsu Pandora, un serveur de rôle nanos world inspiré de Demon Slayer. Le défilement fait avancer la caméra : on passe sous un torii géant face à la lune rouge, on suit un chemin de portes, on choisit pourfendeur ou démon, un sabre change de couleur selon le souffle, puis on gravit l'escalier des grades jusqu'au lever du soleil.">
+<meta name="claude:search" content="Page d'accueil immersive en 3D de Kimetsu Pandora, un serveur de rôle nanos world inspiré de Demon Slayer. Le défilement fait avancer la caméra : un chemin de torii sous la lune rouge, les pouvoirs, les Piliers et les Lunes, comment monter de rang, les grandes activités du serveur et comment rejoindre.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Prends la lame ou bois le sang. Sept souffles à maîtriser, des grades à gravir, une nuit à tenir jusqu'à l'aube. Entre dans la nuit.">
+<meta name="description" content="Trouve ton pouvoir, gagne tes duels, forge ta lame et monte jusqu'aux Piliers ou aux Lunes. Le serveur RP Demon Slayer en français.">
 <meta name="theme-color" content="#e2203c">
 <!-- Carte affichée par Discord et les réseaux. L'image veut une adresse complète : à changer avec le nom de domaine. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serveur RP Demon Slayer sur nanos world">
-<meta property="og:title" content="Kimetsu Pandora : pourfendeur ou démon ?">
-<meta property="og:description" content="Prends la lame ou bois le sang. Sept souffles à maîtriser, des grades à gravir, une nuit à tenir jusqu'à l'aube. Entre dans la nuit.">
+<meta property="og:title" content="Kimetsu Pandora : deviens une légende">
+<meta property="og:description" content="Trouve ton pouvoir, gagne tes duels, forge ta lame et monte jusqu'aux Piliers ou aux Lunes. Le serveur RP Demon Slayer en français.">
 <meta property="og:url" content="https://vps-3cd22a47.vps.ovh.net/">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://vps-3cd22a47.vps.ovh.net/assets/carte.jpg">
+<meta property="og:image" content="https://vps-3cd22a47.vps.ovh.net/assets/carte-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un torii rouge devant une lune rouge, avec le nom Kimetsu Pandora">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
-<body data-camp="slayer">
+<body>
 <canvas id="monde" aria-hidden="true"></canvas>
 <canvas id="scene" aria-hidden="true"></canvas>
 <header>
   <a href="#nuit" class="marque" data-a="nuit:0">Kimetsu Pandora</a>
   <button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Navigation">
-    <a href="#nuit" data-a="nuit:1">Les camps</a>
-    <a href="#souffle" data-a="souffle:0.02">Les souffles</a>
-    <a href="#abime" data-a="abime:0.07">Les démons</a>
+    <a href="#souffle" data-a="souffle:0.02">Les pouvoirs</a>
+    <a href="#abime" data-a="abime:0.32">Piliers et Lunes</a>
+    <a href="#grades" data-a="grades:0.12">Monter de rang</a>
     <div class="groupe">
       <button id="serveur" type="button" aria-expanded="false" aria-controls="activites">Le serveur</button>
       <div id="activites">
-        <a href="#grades" data-a="grades:0.1066">Les grades</a>
-        <a href="#grades" data-a="grades:0.2459">Le minage</a>
-        <a href="#grades" data-a="grades:0.3852">La forge</a>
-        <a href="#grades" data-a="grades:0.5246">La bourse et l'hôtel de vente</a>
-        <a href="#grades" data-a="grades:0.6639">La pêche et la chasse</a>
-        <a href="#grades" data-a="grades:0.8033">Les escouades</a>
-        <a href="#grades" data-a="grades:0.9426">Quêtes, passe et coffres</a>
+        <a href="#contenu" data-a="contenu:0.00">Pouvoirs et rareté</a>
+        <a href="#contenu" data-a="contenu:0.20">Minage et forge</a>
+        <a href="#contenu" data-a="contenu:0.40">Bourse et hôtel de vente</a>
+        <a href="#contenu" data-a="contenu:0.60">Pêche et chasse</a>
+        <a href="#contenu" data-a="contenu:0.80">Escouades</a>
+        <a href="#contenu" data-a="contenu:1.00">Saison et coffres</a>
       </div>
     </div>
     <a href="#aube" data-a="aube:1">Comment jouer</a>
@@ -58,14 +57,9 @@
     <div id="titre"><h1>Kimetsu<br>Pandora</h1><p>Le serveur de jeu de rôle Demon Slayer, en français, sur nanos world.</p>
       <div class="actions"><a class="bouton" data-lien="whitelist" target="_blank" rel="noopener" href="https://discord.gg/5MHdHw4g5U">Faire ma demande de whitelist</a><a class="bouton creux" data-lien="launcher" target="_blank" rel="noopener">Télécharger le launcher</a></div></div>
     <a id="defile" href="#nuit" data-a="nuit:0.3">Fais défiler pour entrer</a>
-    <p class="voix" data-de=".20" data-a=".40">Le Corps recrute.</p>
-    <p class="voix" data-de=".46" data-a=".66">Les démons aussi.</p>
-    <p class="voix" data-de=".72" data-a=".89">Pourfendeur ou démon ?</p>
-    <div id="camp" role="group" aria-labelledby="c-titre">
-      <h2 id="c-titre">Choisis ton camp</h2>
-      <button type="button" class="moitie" data-choix="slayer" aria-pressed="false"><strong>Pourfendeur</strong><span>Une lame, un souffle, tenir jusqu'à l'aube.</span></button>
-      <button type="button" class="moitie" data-choix="demon" aria-pressed="false"><strong>Démon</strong><span>Dévorer, se recoudre, craindre le soleil.</span></button>
-    </div>
+    <p class="voix" data-de=".18" data-a=".42">Tu arrives sans nom.</p>
+    <p class="voix" data-de=".46" data-a=".70">Tu trouves ton pouvoir.</p>
+    <p class="voix" data-de=".74" data-a=".97">Tu deviens une légende.</p>
   </div>
 </section>
 
@@ -76,45 +70,62 @@
   </div>
 </section>
 
-<section id="abime" aria-label="Le côté des démons">
+<section id="abime" aria-label="Les Piliers et les Lunes">
   <div class="tableau">
-    <p class="voix" data-de=".01" data-a=".13">De l'autre côté,<br>la nuit a faim.</p>
-    <p class="voix" data-de=".14" data-a=".26">Pas de sabre.<br>Ton sang est ton arme.</p>
-    <div id="pouvoirs">
-      <div class="fiche"><h2 id="d-nom">Lacération carmin</h2><p id="d-texte"></p></div>
-      <div id="d-choix" class="choix" role="group" aria-label="Pouvoirs sanguinaires"></div>
-    </div>
+    <p class="voix" data-de=".02" data-a=".18">Tout en haut,<br>il reste des places.</p>
+    <article class="temps" data-de=".20" data-a=".52">
+      <h2>Les Piliers</h2>
+      <p>Le plus haut grade du Corps, au bout de onze rangs. Quand tu y es, tout le monde le sait.</p>
+      <dl><div><dt>4 500</dt><dd>XP pour l'atteindre</dd></div><div><dt>+300</dt><dd>points de vie</dd></div><div><dt>1 lame</dt><dd>réservée aux Piliers</dd></div></dl>
+    </article>
+    <article class="temps" data-de=".55" data-a=".90">
+      <h2>Les Lunes</h2>
+      <p>Sept places, pas une de plus. L'XP ne suffit pas : c'est l'équipe du serveur qui les attribue, à la main.</p>
+      <ol class="lunes"><li style="--l:0.18"><i></i>Inférieure Six</li><li style="--l:0.32"><i></i>Inférieure Quatre</li><li style="--l:0.46"><i></i>Inférieure Deux</li><li style="--l:0.6"><i></i>Supérieure Six</li><li style="--l:0.74"><i></i>Supérieure Quatre</li><li style="--l:0.88"><i></i>Supérieure Deux</li><li style="--l:1"><i></i>Supérieure Une</li></ol>
+    </article>
   </div>
 </section>
 
-<section id="grades" aria-label="Ce qu'on fait sur le serveur">
+<section id="grades" aria-labelledby="t-rang">
   <div class="tableau">
-    <article class="porte"><h2>Monte en grade</h2><p>De Mizunoto à Hashira chez les pourfendeurs. De démon errant à Lune Supérieure chez les démons.</p></article>
-    <article class="porte"><h2>Mine</h2><p>Charbon, fer, or, rubis, pandorium. Ta pioche évolue avec ton niveau de mineur.</p></article>
-    <article class="porte"><h2>Forge</h2><p>Fonds tes minerais en lingots, puis fabrique tes pioches et tes armes.</p></article>
-    <article class="porte"><h2>Fais bouger les prix</h2><p>Ici, ce sont les joueurs qui font monter et baisser les cours. Vends à la bourse ou à l'hôtel de vente.</p></article>
-    <article class="porte"><h2>Pêche et chasse</h2><p>Des métiers à part entière, chacun avec son expérience et ses niveaux.</p></article>
-    <article class="porte"><h2>Forme ton escouade</h2><p>Invite tes alliés et partagez une base commune.</p></article>
-    <article class="porte"><h2>Reviens chaque semaine</h2><p>Quêtes, succès, titres, passe de saison. Et un coffre chaque lundi, selon ton activité.</p></article>
+    <div class="comment">
+      <h2 id="t-rang">Comment monter de rang</h2>
+      <ul>
+        <li><strong>Gagne tes duels</strong>40 XP à chaque joueur vaincu.</li>
+        <li><strong>Accomplis tes quêtes</strong>Le Maître des missions en donne, chaque jour et chaque semaine.</li>
+        <li><strong>Ou dévore</strong>Côté démon, ce sont tes repas et ton temps de jeu qui comptent : 100 repas et 14 h pour devenir démon d'élite.</li>
+      </ul>
+    </div>
+    <div id="jauge" aria-hidden="true"><span id="r-kanji" lang="ja">癸</span><p id="r-nom">Mizunoto</p><p id="r-xp">0 XP</p><div><i></i></div><p id="r-pv">Ton point de départ</p></div>
   </div>
+</section>
+
+<section id="contenu" aria-label="Ce qui t'attend sur le serveur">
+  <div class="tableau"><div id="bande">
+    <article><div class="visuel chances"><b>1 sur 1 000</b><ul><li style="--c:#aeb4ba"><span>Commun</span>92 %</li><li style="--c:#4aa8ee"><span>Rare</span>7 %</li><li style="--c:#b46cff"><span>Épique</span>0,9 %</li><li style="--c:#ff4a5f"><span>Mythique</span>0,1 %</li></ul></div><div><h2>Ton pouvoir a une rareté</h2><p>Chaque tirage peut tout changer. Les mythiques tombent une fois sur mille.</p></div></article>
+    <article><img class="visuel" src="assets/katana.webp" alt="Plan de forge d'un katana" width="820" height="820" loading="lazy"><div><h2>Mine, fonds, forge</h2><p>Du charbon au pandorium, tu casses la roche, tu coules tes lingots et tu fabriques tes armes toi-même.</p></div></article>
+    <article><img class="visuel" src="assets/or.webp" alt="Minerai d'or" width="820" height="820" loading="lazy"><div><h2>Fais bouger les prix</h2><p>La bourse n'obéit qu'aux joueurs : quand tout le monde vend, ça chute. L'hôtel de vente permet de vendre directement aux autres.</p></div></article>
+    <article><img class="visuel" src="assets/orque.webp" alt="Une orque sous l'eau" width="820" height="820" loading="lazy"><div><h2>Pêche et chasse</h2><p>Du petit poisson au requin, du renard au loup. Chaque métier a ses propres niveaux.</p></div></article>
+    <article><div class="visuel blason"><img src="assets/embleme.webp" alt="" width="262" height="293"></div><div><h2>Monte ton escouade</h2><p>Recrute, invite, et installez votre base commune.</p></div></article>
+    <article><div class="visuel coffres"><b>Chaque lundi</b><ul><li style="--c:#b0763a;--w:8%"><span>Coffre de bronze</span>60 points</li><li style="--c:#c8d0dc;--w:24%"><span>Coffre d'argent</span>180 points</li><li style="--c:#e0b030;--w:53%"><span>Coffre d'or</span>400 points</li><li style="--c:#e04848;--w:100%"><span>Coffre du Pilier</span>750 points</li></ul></div><div><h2>Joue, et sois récompensé</h2><p>Ton activité de la semaine décide de ton coffre. En plus, trente paliers à débloquer dans la saison 1, « Le premier souffle ».</p></div></article>
+  </div></div>
 </section>
 
 <section id="aube" aria-labelledby="a-titre">
   <div class="tableau">
-    <h2 id="a-titre">Tu as tenu la nuit</h2>
-    <p id="a-texte">Demain soir, tout recommence. Il manque quelqu'un dans les rangs.</p>
-    <ol class="etapes"><li><a href="https://store.steampowered.com/search/?term=nanos+world" target="_blank" rel="noopener">Installe nanos world</a> depuis Steam.</li><li>Télécharge le launcher.</li><li>Fais ta demande de whitelist sur le Discord.</li><li>Une fois accepté, connecte-toi et choisis ton camp.</li></ol>
+    <h2 id="a-titre">À toi de jouer</h2>
+    <p id="a-texte">Le soleil se lève. Ce soir, la nuit recommence, et il manque quelqu'un dans les rangs.</p>
+    <ol class="etapes"><li><a href="https://store.steampowered.com/search/?term=nanos+world" target="_blank" rel="noopener">Installe nanos world</a> depuis Steam.</li><li>Télécharge le launcher.</li><li>Fais ta demande de whitelist sur le Discord.</li><li>Une fois accepté, connecte-toi et fais-toi un nom.</li></ol>
     <p class="actions"><a class="bouton" data-lien="whitelist" target="_blank" rel="noopener" href="https://discord.gg/5MHdHw4g5U">Faire ma demande de whitelist</a><a class="bouton creux" data-lien="launcher" target="_blank" rel="noopener">Télécharger le launcher</a><a class="second" href="#nuit" data-a="nuit:0">Revivre la nuit</a></p>
     
   </div>
   <footer>Serveur de fans non officiel, inspiré de Demon Slayer : Kimetsu no Yaiba, de Koyoharu Gotouge. Non affilié à Shueisha, Aniplex, ufotable ni nanos world.</footer>
 </section>
 </main>
-<div id="entaille" aria-hidden="true"><div><span lang="ja"></span></div><div><span lang="ja"></span></div><i></i></div>
 <script src="three.min.js"></script>
-<script src="monde.js?v=5"></script>
-<script src="scene.js?v=5"></script>
-<script src="son.js?v=5"></script>
-<script src="page.js?v=5"></script>
+<script src="monde.js?v=6"></script>
+<script src="scene.js?v=6"></script>
+<script src="son.js?v=6"></script>
+<script src="page.js?v=6"></script>
 </body>
 </html>

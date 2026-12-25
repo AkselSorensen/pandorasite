@@ -26,7 +26,7 @@ sudo git -C /var/www/pandorasite pull
 - `index.html` : la page et ses textes, avec le lien Discord à la fin. `style.css` : l'apparence.
 - `page.js` : le défilement, le choix du camp, les noms des souffles et des grades.
 - `monde.js` : la 3D (three.js 0.160.0, licence MIT dans `three.LICENSE.txt`), entièrement générée par le code.
-- `scene.js` : le souffle qui suit la souris et les pétales. `son.js` : le son, fabriqué en direct.
+- `scene.js` : le souffle qui jaillit quand on change de voie, et les pétales. `son.js` : le son, fabriqué en direct.
 - `assets/nuit.webp` remplace la 3D quand WebGL n'est pas disponible.
 - Polices : Shippori Mincho, Yuji Boku, Zen Kaku Gothic New (licence OFL).
 

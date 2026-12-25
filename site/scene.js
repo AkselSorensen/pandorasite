@@ -90,14 +90,10 @@ void main(){float sp=.03+p.z*.05;float y=fract(p.y-t*sp),x=fract(p.x+t*sp*.55+si
     S.voie = (id) => { voie = VOIES[id] || VOIES.eau }
 
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 }, queue = []
-    let last = null, idle = 0, fresh = 99, gust = 0
+    let fresh = 99, gust = 0
     S.trait = (x0, y0, x1, y1, force = 1) => { if (queue.length < 60) queue.push([x0, y0, x1, y1, force]); fresh = 0 }
-    addEventListener('pointermove', (e) => {
-      const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight; mouse.tx = x * 2 - 1; mouse.ty = y * 2 - 1
-      if (last && Math.hypot(x - last[0], y - last[1]) < .4) S.trait(last[0], last[1], x, y); last = [x, y]; idle = 0
-    }, { passive: true })
-    addEventListener('touchmove', (e) => { const p = e.touches[0], x = p.clientX / innerWidth, y = 1 - p.clientY / innerHeight; if (last && Math.hypot(x - last[0], y - last[1]) < .4) S.trait(last[0], last[1], x, y, .8); last = [x, y]; idle = 0 }, { passive: true })
-    for (const n of ['pointerup', 'touchend', 'pointerleave']) addEventListener(n, () => (last = null), { passive: true })
+    // la souris ne fait que décaler légèrement les pétales ; le souffle ne part qu'au changement de voie (page.js)
+    addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = 1 - e.clientY / innerHeight * 2 }, { passive: true })
 
     function splat(x0, y0, x1, y1, force) {
       const a = W / H, dx = (x1 - x0) * a, dy = y1 - y0, sp = Math.hypot(dx, dy)
@@ -105,16 +101,6 @@ void main(){float sp=.03+p.z*.05;float y=fract(p.y-t*sp),x=fract(p.x+t*sp*.55+si
       gl.uniform1i(u.t, tex(0, vel.r.t)); gl.uniform3f(u.c, dx * 3000 * force, dy * 3000 * force, 0); gl.uniform1f(u.r, .0007 * voie.large); run(P.splat, vel.w); vel.flip()
       gl.uniform1i(u.t, tex(0, ink.r.t)); gl.uniform3f(u.c, Math.min(1.1, .42 + sp * 15) * force, 0, 0); gl.uniform1f(u.r, .00024 * voie.large * voie.large * (.5 + Math.min(1.8, sp * 26))); run(P.splat, ink.w); ink.flip()
       if (voie.eclat && sp > .012) { let x = x1, y = y1; for (let i = 0; i < 4; i++) { const nx = x + (Math.random() - .5) * .12, ny = y + (Math.random() - .62) * .16; gl.uniform2f(u.a, x, y); gl.uniform2f(u.b, nx, ny); gl.uniform1i(u.t, tex(0, ink.r.t)); gl.uniform3f(u.c, .8, 0, 0); gl.uniform1f(u.r, .000022); run(P.splat, ink.w); ink.flip(); x = nx; y = ny } }
-    }
-
-    // Quand personne ne bouge, une lame invisible passe de temps en temps : la page n'est jamais morte.
-    let ghost = null
-    function blade(t, dt) {
-      idle += dt
-      if (!ghost && idle > 4 && S.aube < .05) { const y = .22 + Math.random() * .55, d = Math.random() < .5 ? 1 : -1; ghost = { t: 0, d, y, b: (Math.random() - .5) * .9, len: .62 + Math.random() * .25, x: d > 0 ? .06 + Math.random() * .2 : .94 - Math.random() * .2 } }
-      if (!ghost) return
-      const at = (k) => { const e = k * k * (3 - 2 * k); return [ghost.x + ghost.d * ghost.len * e, ghost.y + Math.sin(e * 3.14) * ghost.b * .42 + (e - .5) * .12] }, a = at(Math.min(1, ghost.t)); ghost.t += dt * 1.15; const b = at(Math.min(1, ghost.t)); S.trait(a[0], a[1], b[0], b[1], .85)
-      if (ghost.t >= 1) { ghost = null; idle = -3 - Math.random() * 4 }
     }
 
     function fluid(dt, real) {
@@ -135,7 +121,6 @@ void main(){float sp=.03+p.z*.05;float y=fract(p.y-t*sp),x=fract(p.x+t*sp*.55+si
       const t = ms / 1000, raw = Math.min(.25, Math.max(.004, (ms - prev) / 1000)), dt = Math.min(.033, raw); prev = ms
       mouse.x += (mouse.tx - mouse.x) * .045; mouse.y += (mouse.ty - mouse.y) * .045; aube += (S.aube - aube) * dt * 4; gust += (S.vent - gust) * Math.min(1, dt * 5)
       voie.c.forEach((c, i) => hex(c).forEach((x, j) => (col[i][j] += (x - col[i][j]) * Math.min(1, dt * 5)))); mou += ((voie.mou || 0) - mou) * Math.min(1, dt * 6)
-      if (!calm) blade(t, dt)
       const live = fresh < 12; fresh += dt // plus rien à l'écran : on n'use pas la carte graphique pour rien
       if (live) fluid(dt, raw)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)

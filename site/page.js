@@ -1,4 +1,8 @@
 {
+  // Les liens des gros boutons. Un lien vide affiche « bientôt » sur son bouton.
+  const LIENS = { launcher: '', whitelist: 'https://discord.gg/5MHdHw4g5U' }
+  for (const e of document.querySelectorAll('[data-lien]')) { const url = LIENS[e.dataset.lien]; if (url) e.href = url; else { e.removeAttribute('href'); e.setAttribute('aria-disabled', 'true'); e.textContent += ' (bientôt)' } }
+
   // Noms repris du jeu : Packages/kimetsu-pandora/Shared/Classes.lua
   const VOIES = [
     ['eau', '水', "Souffle de l'Eau", 'Le souffle fluide', '#3aa5ee'], ['foudre', '雷', 'Souffle de la Foudre', "L'éclair divin", '#ffd020'], ['flammes', '炎', 'Souffle des Flammes', 'Le brasier inébranlable', '#ff6a1c'],

@@ -23,6 +23,10 @@ Caddy crée et renouvelle le certificat HTTPS tout seul. Pour un nom de domaine,
 sudo git -C /var/www/pandorasite pull
 ```
 
+## Les boutons « launcher » et « whitelist »
+
+Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche « bientôt » sur le bouton.
+
 ## Les fichiers de `site/`
 
 - `index.html` : la page et ses textes, avec le lien Discord à la fin. `style.css` : l'apparence.

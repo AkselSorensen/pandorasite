@@ -5,9 +5,9 @@
 
   // Repris du jeu : Packages/kimetsu-pandora/Shared/Classes.lua
   const POUVOIRS = [
-    ['Eau', '水', "Souffle de l'Eau", "Polyvalent, corps à corps. L'idéal pour débuter.", '#3aa5ee'], ['Foudre', '雷', 'Souffle de la Foudre', "Fulgurant. Frappe avant qu'on t'ait vu venir.", '#ffd020'], ['Flammes', '炎', 'Souffle des Flammes', 'Puissant. Des coups larges et lourds.', '#ff6a1c'],
-    ['Vent', '風', 'Souffle du Vent', 'Des rafales qui frappent tout autour de toi.', '#4fe0b4'], ['Pierre', '岩', 'Souffle de la Pierre', 'Une muraille. Tu encaisses tout.', '#c4ab92'], ['Brume', '霞', 'Souffle de la Brume', "On croit te toucher, tu n'es déjà plus là.", '#b9d2ea'],
-    ['Insecte', '蟲', "Souffle de l'Insecte", 'Du venin pour les démons, des soins pour tes alliés.', '#b46cff'], ['Sang', '血', 'Pouvoir sanguinaire', 'Griffes, faux, éclipse : ton sang est ton arme.', '#ff1f3d'],
+    ['Eau', 'eau', "Souffle de l'Eau", "Polyvalent, corps à corps. L'idéal pour débuter.", '#3aa5ee'], ['Foudre', 'foudre', 'Souffle de la Foudre', "Fulgurant. Frappe avant qu'on t'ait vu venir.", '#ffd020'], ['Flammes', 'flammes', 'Souffle des Flammes', 'Puissant. Des coups larges et lourds.', '#ff6a1c'],
+    ['Vent', 'vent', 'Souffle du Vent', 'Des rafales qui frappent tout autour de toi.', '#4fe0b4'], ['Pierre', 'pierre', 'Souffle de la Pierre', 'Une muraille. Tu encaisses tout.', '#c4ab92'], ['Brume', 'brume', 'Souffle de la Brume', "On croit te toucher, tu n'es déjà plus là.", '#b9d2ea'],
+    ['Insecte', 'insecte', "Souffle de l'Insecte", 'Du venin pour les démons, des soins pour tes alliés.', '#b46cff'], ['Sang', 'sang', 'Pouvoir sanguinaire', 'Griffes, faux, éclipse : ton sang est ton arme.', '#ff1f3d'],
   ]
   // Shared/Ranks.lua : kanji, nom, XP, points de vie en plus
   const GRADES = [['癸', 'Mizunoto', 0, 0], ['壬', 'Mizunoe', 100, 20], ['辛', 'Kanoto', 250, 40], ['庚', 'Kanoe', 450, 60], ['己', 'Tsuchinoto', 700, 80], ['戊', 'Tsuchinoe', 1000, 100], ['丁', 'Hinoto', 1400, 130], ['丙', 'Hinoe', 1900, 160], ['乙', 'Kinoto', 2500, 190], ['甲', 'Kinoe', 3200, 220], ['柱', 'Hashira', 4500, 300]]
@@ -20,10 +20,10 @@
 
   function show(i, loud) {
     if (i === power) return
-    power = i; const [, , name, text, color] = POUVOIRS[i]; $('s-nom').textContent = name; $('s-titre').textContent = text; again($('s-nom')); root.style.setProperty('--souffle', color); Monde.teinte(color, loud); Monde.vers.sang = i === 7 ? 1 : 0;
+    power = i; const [, , name, text, color] = POUVOIRS[i]; $('s-nom').textContent = name; $('s-titre').textContent = text; again($('s-nom')); root.style.setProperty('--souffle', color); Monde.teinte(color, loud); Monde.blason(i); Monde.vers.sang = i === 7 ? 1 : 0;
     [...$('s-choix').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); if (loud) i === 7 ? Son.tambour(1) : Son.lame()
   }
-  $('s-choix').append(...POUVOIRS.map(([short, kanji, name], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<span lang="ja" aria-hidden="true">${kanji}</span>${short}` }); b.setAttribute('aria-label', name); b.onclick = () => scrollTo(0, spot('souffle', (i + .5) / POUVOIRS.length)); return b }))
+  $('s-choix').append(...POUVOIRS.map(([short, crest, name], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<svg class="kamon" aria-hidden="true"><use href="#k-${crest}"/></svg><span>${short}</span>` }); b.setAttribute('aria-label', name); b.onclick = () => scrollTo(0, spot('souffle', (i + .5) / POUVOIRS.length)); return b }))
   show(0)
 
   // ── La barre de navigation ── data-a="section:position" ; un fondu, puis la caméra est déjà arrivée
@@ -41,13 +41,17 @@
 
   // ── Le défilement pousse la caméra et fait tourner l'horloge, de 18 h 40 à 6 h 12 ──
   const progress = (e) => { const r = e.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }, enter = (e) => clamp(1 - e.getBoundingClientRect().top / innerHeight)
-  const bell = (x, a, b, k) => clamp(Math.min(x - a, b - x) / ((b - a) * k)), timed = (q) => [...document.querySelectorAll(q)].map((v) => [v, v.closest('section'), +v.dataset.de, +v.dataset.a]), voices = timed('.voix'), panels = timed('.temps'), cards = [...$('bande').children]
+  const bell = (x, a, b, k) => clamp(Math.min(x - a, b - x) / ((b - a) * k)), timed = (q) => [...document.querySelectorAll(q)].map((v) => [v, v.closest('section'), +v.dataset.de, +v.dataset.a]), voices = timed('.voix'), panels = timed('.temps'), cards = [...document.querySelectorAll('.don')]
   const number = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')
+  // Mêmes repères que monde.js : onze torii, un tous les 17 m. Les cinq premiers pour les grades, les six autres pour les activités :
+  // la caméra ralentit devant chaque blason, puis le traverse. Renvoie la position dans l'escalier, de 0 à 1.
+  const STOP = 10.5, GOAL = -(11 * 17 + 6) + 8, ease = (x) => x * x * x * (x * (6 * x - 15) + 10), stop = (i) => -(6 + i) * 17 + STOP
+  const stair = (climb, tour, dawn) => { const f = tour * 5, i = Math.min(4, Math.floor(f)), z = tour <= 0 ? 5 + (stop(0) - 5) * climb : dawn > 0 ? stop(5) + (GOAL - stop(5)) * dawn : stop(i) + (stop(i + 1) - stop(i)) * ease(f - i); return (5 - z) / (5 - GOAL) }
   let asked = false
   function read() {
     asked = false
     const walk = progress($('nuit')), climb = progress($('grades')), tour = progress($('contenu')), total = clamp(scrollY / (root.scrollHeight - innerHeight)), to = Monde.vers
-    to.porte = clamp(walk / .97); to.sortie = enter($('souffle')); to.sabre = progress($('souffle')); to.chute = enter($('abime')); to.abime = progress($('abime')); to.monte = enter($('grades')); to.gravir = clamp(climb * .8 + tour * .2); to.aube = enter($('aube')); to.lever = progress($('aube'))
+    to.porte = clamp(walk / .97); to.sortie = enter($('souffle')); to.sabre = progress($('souffle')); to.chute = enter($('abime')); to.abime = progress($('abime')); to.monte = enter($('grades')); to.aube = enter($('aube')); to.gravir = stair(climb, tour, to.aube); to.lever = progress($('aube'))
     Scene.aube = clamp(to.aube * .4 + to.lever * .8); Scene.vent = total * 60; root.classList.toggle('jour', to.lever > .38)
     const out = clamp(walk / .13); $('titre').style.opacity = 1 - out; $('titre').style.transform = calm ? '' : `scale(${1 + out * .5})`; $('titre').style.transformOrigin = '0 60%'; $('titre').style.visibility = out === 1 ? 'hidden' : ''; $('defile').style.opacity = 1 - clamp(walk / .04); $('defile').style.visibility = walk > .04 ? 'hidden' : ''
     for (const [v, part, from, till] of voices) { const x = progress(part); v.style.opacity = bell(x, from, till, .28); v.style.transform = calm ? '' : `scale(${.86 + clamp((x - from) / (till - from)) * .3})` }
@@ -60,11 +64,12 @@
 
     // l'XP monte avec les marches : chaque grade prend la même part de l'escalier
     const f = clamp((climb - .10) / .78) * (GRADES.length - 1), g = Math.floor(f + 1e-6), a = GRADES[g], b = GRADES[g + 1] || a, xp = Math.round((a[2] + (b[2] - a[2]) * (f - g) - 4.9) / 10) * 10
-    $('r-xp').textContent = `${number(xp)} XP`; $('jauge').style.setProperty('--x', f / (GRADES.length - 1))
+    $('r-xp').textContent = `${number(xp)} XP`; $('r-arc').style.strokeDashoffset = 1 - f / (GRADES.length - 1)
     if (g !== grade) { $('r-kanji').textContent = a[0]; $('r-nom').textContent = a[1]; $('r-pv').textContent = a[3] ? `+${a[3]} points de vie` : 'Ton point de départ'; if (grade >= 0 && climb > 0 && climb < 1) { again($('r-kanji')); Son.tambour(.4 + g * .05) } grade = g }
 
-    // la bande des activités glisse de côté pendant qu'on défile
-    const at = tour * (cards.length - 1); $('bande').style.transform = `translate3d(${-(cards[cards.length - 1].offsetLeft - cards[0].offsetLeft) * tour}px,0,0)`; cards.forEach((c, i) => (c.style.opacity = 1 - clamp(Math.abs(i - at) - .25) * .75))
+    // chaque texte apparaît quand son blason est face à nous
+    const at = tour * (cards.length - 1), near = clamp((enter($('contenu')) - .55) / .4) * (1 - clamp(to.aube * 2.4))
+    cards.forEach((c, i) => { const o = clamp(1.75 - Math.abs(i - at) * 4.2) * near, d = Math.sign(i - at); c.style.opacity = o; c.style.visibility = o ? 'visible' : 'hidden'; c.style.transform = calm ? '' : `translateY(${(1 - Math.min(1, o)) * d * 34}px)` })
 
     const minutes = Math.round(18 * 60 + 40 + total * 692) % 1440; $('heure').lastElementChild.textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`; $('heure').style.setProperty('--p', `${total * 100}%`)
     const here = to.aube > .5 ? 'aube' : enter($('contenu')) > .5 ? 'contenu' : to.monte > .5 ? 'grades' : to.chute > .5 ? 'abime' : to.sortie > .5 ? 'souffle' : ''

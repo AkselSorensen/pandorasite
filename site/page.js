@@ -1,7 +1,8 @@
 {
+  const T = Langue.T
   // Les liens des gros boutons. Un lien vide affiche « bientôt » sur son bouton.
   const LIENS = { launcher: '', whitelist: 'https://discord.gg/5MHdHw4g5U' }
-  for (const e of document.querySelectorAll('[data-lien]')) { const url = LIENS[e.dataset.lien]; if (url) e.href = url; else { e.removeAttribute('href'); e.setAttribute('aria-disabled', 'true'); e.textContent += ' (bientôt)' } }
+  for (const e of document.querySelectorAll('[data-lien]')) { const url = LIENS[e.dataset.lien]; if (url) e.href = url; else { e.removeAttribute('href'); e.setAttribute('aria-disabled', 'true'); const add = () => (e.dataset.fr ??= 'Télécharger le launcher', e.textContent = `${T(e.dataset.fr)} ${T('(bientôt)')}`); add(); Langue.quand(add) } }
 
   // Repris du jeu : Packages/kimetsu-pandora/Shared/Classes.lua
   const POUVOIRS = [
@@ -20,20 +21,20 @@
 
   function show(i, loud) {
     if (i === power) return
-    power = i; const [, , name, text, color] = POUVOIRS[i]; $('s-nom').textContent = name; $('s-titre').textContent = text; again($('s-nom')); root.style.setProperty('--souffle', color); Monde.teinte(color, loud); Monde.blason(i); Monde.vers.sang = i === 7 ? 1 : 0;
+    power = i; const [, , name, text, color] = POUVOIRS[i]; $('s-nom').textContent = T(name); $('s-titre').textContent = T(text); again($('s-nom')); root.style.setProperty('--souffle', color); Monde.teinte(color, loud); Monde.blason(i); Monde.vers.sang = i === 7 ? 1 : 0;
     [...$('s-choix').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); if (loud) i === 7 ? Son.tambour(1) : Son.lame()
   }
-  $('s-choix').append(...POUVOIRS.map(([short, crest, name], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<svg class="kamon" aria-hidden="true"><use href="#k-${crest}"/></svg><span>${short}</span>` }); b.setAttribute('aria-label', name); b.onclick = () => scrollTo(0, spot('souffle', (i + .5) / POUVOIRS.length)); return b }))
+  $('s-choix').append(...POUVOIRS.map(([short, crest, name], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<svg class="kamon" aria-hidden="true"><use href="#k-${crest}"/></svg><span></span>` }); const label = () => { b.lastChild.textContent = T(short); b.setAttribute('aria-label', T(name)) }; label(); Langue.quand(label); b.onclick = () => scrollTo(0, spot('souffle', (i + .5) / POUVOIRS.length)); return b }))
   show(0)
 
   // ── La barre de navigation ── data-a="section:position" ; un fondu, puis la caméra est déjà arrivée
   const links = [...document.querySelectorAll('[data-a]')].filter((e) => e.dataset.a.includes(':')).map((e) => [e, ...e.dataset.a.split(':')])
-  const shut = () => { root.classList.remove('menu'); $('ouvrir').setAttribute('aria-expanded', false); $('ouvrir').textContent = 'Menu'; $('serveur').parentNode.classList.remove('ouvert'); $('serveur').setAttribute('aria-expanded', false) }
+  const shut = () => { root.classList.remove('menu'); $('ouvrir').setAttribute('aria-expanded', false); $('ouvrir').textContent = T('Menu'); $('serveur').parentNode.classList.remove('ouvert'); $('serveur').setAttribute('aria-expanded', false) }
   for (const [e, id, at] of links) e.onclick = (ev) => {
     ev.preventDefault(); shut(); e.blur(); $('serveur').parentNode.classList.add('clic'); $('fondu').classList.add('va')
     setTimeout(() => { jump(spot(id, +at)); read(); if (Monde.now) Object.assign(Monde.now, Monde.vers); setTimeout(() => $('fondu').classList.remove('va'), 90) }, calm ? 0 : 230)
   }
-  $('ouvrir').onclick = () => { const open = root.classList.toggle('menu'); $('ouvrir').setAttribute('aria-expanded', open); $('ouvrir').textContent = open ? 'Fermer' : 'Menu' }
+  $('ouvrir').onclick = () => { const open = root.classList.toggle('menu'); $('ouvrir').setAttribute('aria-expanded', open); $('ouvrir').textContent = T(open ? 'Fermer' : 'Menu') }
   $('serveur').parentNode.onpointerleave = () => $('serveur').parentNode.classList.remove('clic')
   $('serveur').onclick = () => $('serveur').setAttribute('aria-expanded', $('serveur').parentNode.classList.toggle('ouvert'))
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut() }); addEventListener('pointerdown', (e) => { if (!e.target.closest('header')) shut() })
@@ -42,7 +43,7 @@
   // ── Le défilement pousse la caméra et fait tourner l'horloge, de 17 h 20 à 6 h 12 ──
   const progress = (e) => { const r = e.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }, enter = (e) => clamp(1 - e.getBoundingClientRect().top / innerHeight)
   const bell = (x, a, b, k) => clamp(Math.min(x - a, b - x) / ((b - a) * k)), timed = (q) => [...document.querySelectorAll(q)].map((v) => [v, v.closest('section'), +v.dataset.de, +v.dataset.a]), voices = timed('.voix'), panels = timed('.temps'), cards = [...document.querySelectorAll('.don')]
-  const number = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')
+  const number = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, { fr: '\u202f', en: ',', de: '.', es: '\u202f' }[Langue.code])
   // Mêmes repères que monde.js : quatorze torii, un tous les 17 m. Les cinq premiers pour les grades, les neuf autres pour les activités :
   // la caméra ralentit devant chaque blason, puis le traverse. Renvoie la position dans l'escalier, de 0 à 1.
   const STOP = 10.5, GOAL = -(14 * 17 + 6) + 8, ease = (x) => x * x * x * (x * (6 * x - 15) + 10), stop = (i) => -(6 + i) * 17 + STOP
@@ -65,17 +66,18 @@
     // l'XP monte avec les marches : chaque grade prend la même part de l'escalier
     const f = clamp((climb - .10) / .78) * (GRADES.length - 1), g = Math.floor(f + 1e-6), a = GRADES[g], b = GRADES[g + 1] || a, xp = Math.round((a[2] + (b[2] - a[2]) * (f - g) - 4.9) / 10) * 10
     $('r-xp').textContent = `${number(xp)} XP`; $('r-arc').style.strokeDashoffset = 1 - f / (GRADES.length - 1)
-    if (g !== grade) { $('r-kanji').textContent = a[0]; $('r-nom').textContent = a[1]; $('r-pv').textContent = a[3] ? `+${a[3]} points de vie` : 'Ton point de départ'; if (grade >= 0 && climb > 0 && climb < 1) { again($('r-kanji')); Son.tambour(.4 + g * .05) } grade = g }
+    if (g !== grade) { $('r-kanji').textContent = a[0]; $('r-nom').textContent = a[1]; $('r-pv').textContent = a[3] ? `+${a[3]} ${T('points de vie')}` : T('Ton point de départ'); if (grade >= 0 && climb > 0 && climb < 1) { again($('r-kanji')); Son.tambour(.4 + g * .05) } grade = g }
 
     // chaque texte apparaît quand son blason est face à nous
     const at = tour * (cards.length - 1), near = clamp((enter($('contenu')) - .55) / .4) * (1 - clamp(to.aube * 2.4))
     cards.forEach((c, i) => { const o = clamp(1.75 - Math.abs(i - at) * 4.2) * near, d = Math.sign(i - at); c.style.opacity = o; c.style.visibility = o ? 'visible' : 'hidden'; c.style.transform = calm ? '' : `translateY(${(1 - Math.min(1, o)) * d * 34}px)` })
 
-    const minutes = Math.round(17 * 60 + 20 + total * 772) % 1440; $('heure').lastElementChild.textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`; $('heure').style.setProperty('--p', `${total * 100}%`)
+    const minutes = Math.round(17 * 60 + 20 + total * 772) % 1440; $('heure').lastElementChild.textContent = `${Math.floor(minutes / 60)}${Langue.code === 'fr' ? ' h ' : ':'}${String(minutes % 60).padStart(2, '0')}`; $('heure').style.setProperty('--p', `${total * 100}%`)
     const here = to.aube > .5 ? 'aube' : enter($('contenu')) > .5 ? 'contenu' : to.monte > .5 ? 'grades' : to.chute > .5 ? 'abime' : to.sortie > .5 ? 'souffle' : ''
     for (const [e, id, , sub = e.parentNode.id === 'activites'] of links) if (e.closest('#menu')) mark(e, id === here && (!sub || e === e.parentNode.children[Math.round(at)])); mark($('serveur'), here === 'contenu')
   }
   const ask = () => { if (!asked) { asked = true; requestAnimationFrame(read) } }
+  Langue.quand(() => { const i = power; power = -1; show(i); grade = -1; read(); $('ouvrir').textContent = T(root.classList.contains('menu') ? 'Fermer' : 'Menu') })
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask)
   read()
 }

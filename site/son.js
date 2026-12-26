@@ -21,9 +21,10 @@
     setTimeout(() => Son.tambour(.95), 420)
   }
   const button = document.getElementById('son')
+  const label = () => (button.textContent = Langue.T(Son.actif ? 'Couper le son' : 'Allumer le son')); Langue.quand(label)
   button.addEventListener('click', async () => {
-    try { if (!ctx) boot(); await ctx.resume() } catch { button.textContent = 'Son indisponible'; return }
-    Son.actif = !Son.actif; button.setAttribute('aria-pressed', Son.actif); button.textContent = Son.actif ? 'Couper le son' : 'Allumer le son'
+    try { if (!ctx) boot(); await ctx.resume() } catch { button.textContent = Langue.T('Son indisponible'); return }
+    Son.actif = !Son.actif; button.setAttribute('aria-pressed', Son.actif); label()
     const t = ctx.currentTime; for (const [g, v] of [[out.gain, .55], [level.gain, .75]]) { g.cancelScheduledValues(t); g.setValueAtTime(Son.actif && g === level.gain ? 0 : g.value, t); g.linearRampToValueAtTime(Son.actif ? v : 0, t + .8) }
     if (Son.actif) music.play().catch(() => {}); else setTimeout(() => Son.actif || music.pause(), 850)
   })

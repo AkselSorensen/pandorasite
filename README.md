@@ -31,6 +31,7 @@ Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche �
 
 - `index.html` : la page et ses textes, avec le lien Discord à la fin. `style.css` : l'apparence.
 - `page.js` : le défilement, les pouvoirs (`POUVOIRS`), les grades et leur XP (`GRADES`, repris de `Shared/Ranks.lua` du jeu). Barre de navigation : `data-a="section:position"` dans `index.html`.
+- `langues.js` : les traductions anglaise, allemande et espagnole. Après avoir changé un texte français, changer aussi sa ligne ici, sinon il reste en français. `?lang=en` force une langue.
 - `monde.js` : la 3D (three.js 0.160.0, licence MIT dans `three.LICENSE.txt`), entièrement générée par le code.
 - `scene.js` : les pétales. `son.js` : la musique et les bruitages. `assets/theme.mp3`, « La nuit tient », est un thème original écrit et synthétisé par `outils/theme.py` : le site peut l'utiliser librement.
 - Blasons (`<symbol id="k-…">` en haut de `index.html`) : dessinés par `outils/kamon.py` (`pip install shapely opencv-python-headless`), qui écrit `kamon.svg`. La page les affiche en petit et `monde.js` les fait brûler dans la 3D.

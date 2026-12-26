@@ -36,6 +36,10 @@ Une page simple qui ne vend que des packs de crédits. Le moteur (compte, panier
 - `boutique/articles/` : les images, attribuées du pack le moins cher (`pack-1`) au plus cher (`pack-7`). `boutique/banniere.webp` est la bannière.
 - Le nombre de crédits affiché en gros vient des actions du pack dans le tableau de bord ; le « +25 % de crédits » est calculé par rapport au plus petit pack. Le texte « Badge » d'un pack le met en avant.
 
+## Le launcher (`site/launcher.json`)
+
+Le launcher lit ce fichier : adresse du serveur de jeu (`server`, au format `adresse:port`), actus, liens et dernière version. Le modifier ici suffit, sans refaire le launcher.
+
 ## Les boutons « launcher » et « whitelist »
 
 Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche « bientôt » sur le bouton.

@@ -35,8 +35,10 @@
   }
   function ladder() {
     const steps = loyalty?.steps.map((s) => [s.purchases, s.percent]) || (open ? [] : PALIERS), n = loyalty?.purchases || 0, next = steps.find(([at]) => at > n), left = next && next[0] - n; $('fidelite').hidden = !steps.length
-    $('f-etat').textContent = !player ? T('Chaque achat compte. La remise se fait toute seule.') : next ? `${T('Tes achats :')} ${n}. ${T(left > 1 ? 'Encore {n} achats avant' : 'Encore un achat avant').replace('{n}', left)} −${next[1]} %.` : T('Tu as la remise maximale. Merci !')
-    $('f-paliers').replaceChildren(...steps.map(([at, percent]) => el('li', { className: n >= at ? 'atteint' : '' }, el('b', { textContent: `−${percent} %` }), el('span', { textContent: T('dès {n} achats').replace('{n}', at) }))))
+    $('f-etat').textContent = !player ? T('Chaque achat compte. La remise se fait toute seule.') : next ? `${T('Tes achats :')} ${n}. ${T(left > 1 ? 'Encore {n} achats avant' : 'Encore un achat avant').replace('{n}', left)} −${next[1]}\u00a0%.` : T('Tu as la remise maximale. Merci !')
+    const max = steps.at(-1)?.[0] || 1, bar = $('f-barre'); bar.ariaValueMax = max; bar.ariaValueNow = Math.min(n, max)
+    requestAnimationFrame(() => requestAnimationFrame(() => bar.parentElement.style.setProperty('--plein', Math.min(n / max, 1)))) // après l'affichage, pour que la barre se remplisse sous les yeux
+    $('f-paliers').replaceChildren(...steps.map(([at, percent]) => { const li = el('li', { className: n >= at ? 'atteint' : next?.[0] === at ? 'suivant' : '' }, el('b', { textContent: `−${percent} %` }), el('span', {}, String(at), el('em', { textContent: T('{n} achats').replace('{n}', '') }))); li.style.setProperty('--x', at / max); return li }))
   }
   function draw() { ladder(); $('grille').replaceChildren(...items.map(card)); basket(); identity() }
 

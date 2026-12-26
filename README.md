@@ -1,6 +1,6 @@
 # Site de Kimetsu Pandora
 
-Page dont le défilement est la caméra : le chemin de torii, les pouvoirs, les Piliers et les Lunes, comment monter de rang, les activités du serveur, puis le lever du soleil et comment jouer.
+Page dont le défilement est la caméra : le sabre planté devant le village, le chemin de torii, les pouvoirs, les Piliers et les Lunes, comment monter de rang, les activités du serveur, puis le lever du soleil et comment jouer.
 
 Aucune étape de construction : tout est dans `site/`. Pour l'essayer : `python3 -m http.server -d site`, puis http://localhost:8000.
 
@@ -37,6 +37,7 @@ Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche �
 - Cosmétiques et marché noir : sabres et masques en 3D, modelés dans `monde.js` (`mask()`, `skin()`).
 - Activités, Piliers, Lunes et raretés : textes et chiffres dans `index.html`. S'ils changent dans le jeu, les changer ici aussi.
 - `assets/nuit.webp` remplace la 3D quand WebGL n'est pas disponible.
-- Polices : Shippori Mincho, Yuji Boku, Zen Kaku Gothic New (licence OFL).
+- Polices : TeX Gyre Heros Bold pour les titres (licence GUST), Source Sans 3 pour les textes et Yuji Boku pour les kanji (licence OFL).
+- `assets/village.webp` : le fond de la bannière du studio, sans le texte. C'est l'arrière-plan de l'ouverture, derrière le sabre et l'herbe en 3D.
 
 Serveur de fans non officiel, non affilié aux ayants droit de Demon Slayer ni à nanos world.

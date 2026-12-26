@@ -39,7 +39,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut() }); addEventListener('pointerdown', (e) => { if (!e.target.closest('header')) shut() })
   const mark = (e, on) => (on ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'))
 
-  // ── Le défilement pousse la caméra et fait tourner l'horloge, de 18 h 40 à 6 h 12 ──
+  // ── Le défilement pousse la caméra et fait tourner l'horloge, de 17 h 20 à 6 h 12 ──
   const progress = (e) => { const r = e.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }, enter = (e) => clamp(1 - e.getBoundingClientRect().top / innerHeight)
   const bell = (x, a, b, k) => clamp(Math.min(x - a, b - x) / ((b - a) * k)), timed = (q) => [...document.querySelectorAll(q)].map((v) => [v, v.closest('section'), +v.dataset.de, +v.dataset.a]), voices = timed('.voix'), panels = timed('.temps'), cards = [...document.querySelectorAll('.don')]
   const number = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')
@@ -51,9 +51,9 @@
   function read() {
     asked = false
     const walk = progress($('nuit')), climb = progress($('grades')), tour = progress($('contenu')), total = clamp(scrollY / (root.scrollHeight - innerHeight)), to = Monde.vers
-    to.porte = clamp(walk / .97); to.sortie = enter($('souffle')); to.sabre = progress($('souffle')); to.chute = enter($('abime')); to.abime = progress($('abime')); to.monte = enter($('grades')); to.aube = enter($('aube')); to.gravir = stair(climb, tour, to.aube); to.lever = progress($('aube'))
+    to.pre = clamp(walk / .30); to.porte = clamp((walk - .30) / .68); to.sortie = enter($('souffle')); to.sabre = progress($('souffle')); to.chute = enter($('abime')); to.abime = progress($('abime')); to.monte = enter($('grades')); to.aube = enter($('aube')); to.gravir = stair(climb, tour, to.aube); to.lever = progress($('aube'))
     Scene.aube = clamp(to.aube * .4 + to.lever * .8); Scene.vent = total * 60; root.classList.toggle('jour', to.lever > .38)
-    const out = clamp(walk / .13); $('titre').style.opacity = 1 - out; $('titre').style.transform = calm ? '' : `scale(${1 + out * .5})`; $('titre').style.transformOrigin = '0 60%'; $('titre').style.visibility = out === 1 ? 'hidden' : ''; $('defile').style.opacity = 1 - clamp(walk / .04); $('defile').style.visibility = walk > .04 ? 'hidden' : ''
+    const out = clamp((walk - .04) / .12); $('titre').style.opacity = 1 - out; $('titre').style.transform = calm ? '' : `scale(${1 + out * .5})`; $('titre').style.visibility = out === 1 ? 'hidden' : ''; $('defile').style.opacity = 1 - clamp(walk / .04); $('defile').style.visibility = walk > .04 ? 'hidden' : ''
     for (const [v, part, from, till] of voices) { const x = progress(part); v.style.opacity = bell(x, from, till, .28); v.style.transform = calm ? '' : `scale(${.86 + clamp((x - from) / (till - from)) * .3})` }
     for (const [v, part, from, till] of panels) { const x = progress(part), o = bell(x, from, till, .16); v.style.opacity = o; v.style.visibility = o ? 'visible' : 'hidden'; v.style.transform = calm ? '' : `translateY(${(1 - o) * (x < (from + till) / 2 ? 40 : -40)}px)`; v.style.setProperty('--k', clamp((x - from) / (till - from) * 2.2)) }
     if (to.sortie > .2 && to.chute < .1) show(Math.min(7, Math.floor(to.sabre * 8)), to.sortie === 1)
@@ -71,7 +71,7 @@
     const at = tour * (cards.length - 1), near = clamp((enter($('contenu')) - .55) / .4) * (1 - clamp(to.aube * 2.4))
     cards.forEach((c, i) => { const o = clamp(1.75 - Math.abs(i - at) * 4.2) * near, d = Math.sign(i - at); c.style.opacity = o; c.style.visibility = o ? 'visible' : 'hidden'; c.style.transform = calm ? '' : `translateY(${(1 - Math.min(1, o)) * d * 34}px)` })
 
-    const minutes = Math.round(18 * 60 + 40 + total * 692) % 1440; $('heure').lastElementChild.textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`; $('heure').style.setProperty('--p', `${total * 100}%`)
+    const minutes = Math.round(17 * 60 + 20 + total * 772) % 1440; $('heure').lastElementChild.textContent = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`; $('heure').style.setProperty('--p', `${total * 100}%`)
     const here = to.aube > .5 ? 'aube' : enter($('contenu')) > .5 ? 'contenu' : to.monte > .5 ? 'grades' : to.chute > .5 ? 'abime' : to.sortie > .5 ? 'souffle' : ''
     for (const [e, id, , sub = e.parentNode.id === 'activites'] of links) if (e.closest('#menu')) mark(e, id === here && (!sub || e === e.parentNode.children[Math.round(at)])); mark($('serveur'), here === 'contenu')
   }

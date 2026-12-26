@@ -33,7 +33,8 @@ Une page simple qui ne vend que des packs de crédits. Le moteur (compte, panier
 - Un pack à 0 € devient le pack gratuit : récupéré sans panier, une fois par joueur.
 - Un pack de type abonnement a sa propre carte et se paie seul. Pour des crédits chaque jour, lui donner dans le tableau de bord l'action « Donner de la monnaie de caisses chaque jour ».
 - La fidélité (−10 % dès 2 achats, jusqu'à −50 % dès 10) s'active dans le tableau de bord, page Tebex. Elle ne vaut pas pour les abonnements.
-- `boutique/articles/` : les images de pièces, attribuées du pack le moins cher au plus cher.
+- `boutique/articles/` : les images, attribuées du pack le moins cher (`pack-1`) au plus cher (`pack-7`). `boutique/banniere.webp` est la bannière.
+- Le nombre de crédits affiché en gros vient des actions du pack dans le tableau de bord ; le « +25 % de crédits » est calculé par rapport au plus petit pack. Le texte « Badge » d'un pack le met en avant.
 
 ## Les boutons « launcher » et « whitelist »
 

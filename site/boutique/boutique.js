@@ -4,7 +4,7 @@
 
   // La boutique ne vend que des packs de crédits. Ceux-ci sont montrés tant qu'elle n'est pas ouverte : ni montant, ni prix, ni achat.
   // Dès que Tebex est relié, ses packs les remplacent, du moins cher au plus cher. Un pack à 0 € devient le pack gratuit (une fois par joueur).
-  const APERCU = [['Pack gratuit', 'Pour goûter, une fois par joueur.', 'gratuit'], ['Abonnement', 'Des crédits versés chaque jour, même quand tu ne joues pas.', 'abonnement'], ['Petit pack', 'De quoi commencer.', 'pack-1'], ['Pack moyen', 'Pour ouvrir quelques caisses.', 'pack-2'], ['Grand pack', 'Pour voir venir.', 'pack-3'], ['Pack de légende', 'Le trésor complet.', 'pack-4']]
+  const APERCU = [['Pack gratuit', 'Une fois par joueur.', 'gratuit'], ['Abonnement', '', 'abonnement'], ['Petit pack', 'De quoi commencer.', 'pack-2'], ['Pack moyen', 'Pour ouvrir quelques caisses.', 'pack-3'], ['Grand pack', 'Pour voir venir.', 'pack-5'], ['Très grand pack', 'Pour gâter tes amis.', 'pack-6'], ['Pack de légende', 'Le trésor complet.', 'pack-7']]
 
   const PALIERS = [[2, 10], [4, 20], [6, 30], [8, 40], [10, 50]] // affichés avant l'ouverture ; ensuite, l'API donne les vrais
 
@@ -21,26 +21,50 @@
   }
   // les descriptions de Tebex peuvent contenir du HTML : on n'en garde que le texte
   const plain = (html) => new DOMParser().parseFromString(String(html || '').replace(/<(br|\/p|\/li)[^>]*>/gi, ' '), 'text/html').body.textContent.replace(/\s+/g, ' ').trim()
-  // cinq images de pièces, réparties du plus petit pack au plus grand
-  const sold = (list) => { const paid = list.filter((p) => p.price && p.type !== 'subscription').sort((a, b) => a.price - b.price); return [...list.filter((p) => !p.price && p.type !== 'subscription').map((p) => ({ ...p, free: true, photo: 'gratuit' })), ...list.filter((p) => p.type === 'subscription').map((p) => ({ ...p, sub: true, photo: 'abonnement' })), ...paid.map((p, i) => ({ ...p, photo: `pack-${paid.length < 2 ? 2 : 1 + Math.round(i / (paid.length - 1) * 3)}` }))].map((p) => ({ ...p, text: plain(p.text) })) }
+  // sept images, de trois pièces au coffre qui déborde, réparties du plus petit pack au plus grand
+  const rate = (p) => p.credits / (p.old_price || p.price), bonus = (p, first) => (p.credits && first.credits ? Math.round((rate(p) / rate(first) - 1) * 100) : 0) // crédits en plus, à prix égal, par rapport au plus petit pack
+  const sold = (list) => { const paid = list.filter((p) => p.price && p.type !== 'subscription').sort((a, b) => a.price - b.price); return [...list.filter((p) => !p.price && p.type !== 'subscription').map((p) => ({ ...p, free: true, photo: 'gratuit' })), ...list.filter((p) => p.type === 'subscription').map((p) => ({ ...p, sub: true, photo: 'abonnement' })), ...paid.map((p, i) => ({ ...p, photo: `pack-${paid.length < 2 ? 2 : 1 + Math.round(i / (paid.length - 1) * 6)}`, bonus: bonus(p, paid[0]) }))].map((p) => ({ ...p, text: plain(p.text) })) }
 
   // ── Les packs ──
   const image = (p) => el('img', { src: p.image || `boutique/articles/${p.photo}.webp`, alt: '', width: 720, height: 720 })
   const off = () => loyalty?.percent || 0, cost = (p) => (p.sub ? p.price : Math.round(p.price * (100 - off()) / 100)) // la remise ne vaut que pour les packs ; Tebex l'applique vraiment au paiement
   const price = (p) => { const now = cost(p), was = now < p.price ? p.price : p.old_price; return el('span', { className: 'prix' }, ...(was > now ? [el('s', { textContent: money(was) })] : []), p.free ? T('Gratuit') : money(now)) }
+  const count = (n) => new Intl.NumberFormat(Langue.code, { useGrouping: 'always' }).format(n), buy = (p, label, off, go) => el('button', { type: 'button', className: 'ajout', ariaLabel: `${T(label)} : ${T(p.name)}`, disabled: off, onclick: go }, T(label), ...(label === 'Ajouter' ? [el('i', { textContent: '+', ariaHidden: true })] : []))
   function card(p) {
-    const taken = p.free && claimed.includes(p.id), got = !p.free && inCart(p) && p.one, label = p.free ? (taken ? 'Déjà récupéré' : 'Récupérer') : got ? 'Dans ton panier' : p.sub ? "M'abonner" : 'Ajouter'
-    const buy = open ? [price(p), el('button', { type: 'button', className: 'bouton', textContent: T(label), ariaLabel: `${T(label)} : ${T(p.name)}`, disabled: taken || !!got, onclick: () => (p.free ? claim(p) : p.sub ? subscribe(p) : add(p)) })] : [...(p.free ? [price(p)] : []), el('span', { className: 'bientot', textContent: T('Bientôt') })]
-    return el('article', { className: p.free || p.sub ? 'carte offert' : 'carte' }, el('div', { className: 'photo' }, image(p)), el('div', { className: 'infos' }, el('h2', { textContent: T(p.name) }), el('p', {}, T(p.text), ...(p.sub && open ? [el('small', { textContent: T('Renouvelé automatiquement, tu arrêtes quand tu veux.') })] : [])), el('div', { className: 'achat' }, ...buy)), ...(p.badge ? [el('span', { className: 'insigne', textContent: p.badge })] : []))
+    const taken = p.free && claimed.includes(p.id), got = !p.free && inCart(p) && p.one, label = p.free ? (taken ? 'Déjà récupéré' : 'Récupérer') : got ? 'Dans ton panier' : 'Ajouter', now = cost(p), was = now < p.price ? p.price : p.old_price
+    return el('article', { className: `carte${p.free ? ' offert' : ''}${p.badge ? ' vedette' : ''}` }, image(p),
+      el('h3', { className: p.credits ? 'nombre' : '' }, ...(p.credits ? [count(p.credits), el('small', { textContent: T('crédits') })] : [T(p.name)])),
+      el('p', {}, ...(p.free ? [T('Une fois par joueur.')] : p.bonus >= 5 ? [el('b', { textContent: T('+{n} % de crédits').replace('{n}', p.bonus) })] : p.credits ? [] : [T(p.text)])),
+      el('div', { className: 'achat' }, ...(open ? [price(p), buy(p, label, taken || !!got, () => (p.free ? claim(p) : add(p)))] : [el('span', { className: 'prix', textContent: p.free ? T('Gratuit') : '' }), el('span', { className: 'bientot', textContent: T('Bientôt') })])),
+      ...(was > now ? [el('span', { className: 'rabais', textContent: `−${Math.round((1 - now / was) * 100)} %` })] : []), ...(p.badge ? [el('span', { className: 'insigne', textContent: p.badge })] : []))
+  }
+
+  // ── L'abonnement ── une formule, ou plusieurs au choix si Tebex en propose plusieurs
+  let plan = 0
+  function subscription() {
+    const list = items.filter((p) => p.sub), p = list[Math.min(plan, list.length - 1)]; $('o-abo').hidden = document.querySelector('.appel').hidden = !p; if (!p) { tab(false); return $('abo').replaceChildren() }
+    const tile = (big, small) => el('li', {}, el('b', { textContent: big }), el('span', { textContent: T(small) }))
+    $('abo').replaceChildren(el('div', { className: 'affiche' }, image(p), el('h2', {}, T('Même quand tu dors,'), ' ', el('em', { textContent: T('ça tombe.') }))),
+      el('div', { className: 'offre' }, el('h3', { textContent: T(p.name) }), ...(p.text ? [el('p', { textContent: p.text })] : []),
+        el('ul', { className: 'tuiles' }, ...(p.daily ? [tile(count(p.daily), 'crédits par jour'), tile(count(p.daily * 30), 'crédits en 30 jours')] : []), ...(p.credits ? [tile(count(p.credits), "crédits à l'inscription")] : []), ...(!p.daily && !p.credits ? [tile(T('Chaque jour'), 'des crédits versés tout seuls'), tile(T('Sans jouer'), 'même si tu ne te connectes pas')] : [])),
+        ...(list.length > 1 ? [el('div', { className: 'formules', role: 'group', ariaLabel: T('Choisis ta formule') }, ...list.map((q, i) => el('button', { type: 'button', ariaPressed: q === p, onclick: () => { plan = i; subscription(); $('abo').querySelectorAll('.formules button')[i].focus() } }, el('b', { textContent: q.name }), el('span', { textContent: money(q.price) }))))] : []),
+        ...(open ? [el('div', { className: 'regle' }, price(p), el('button', { type: 'button', className: 'bouton', textContent: T("M'abonner"), onclick: () => subscribe(p) }))] : [el('p', { className: 'bientot', textContent: T('Bientôt') })]),
+        el('ul', { className: 'plus' }, ...['Le premier versement arrive tout de suite.', 'Tes crédits arrivent même si tu ne te connectes pas.', 'Renouvelé automatiquement, tu arrêtes quand tu veux.'].map((t) => el('li', { textContent: T(t) })))))
+  }
+  function tab(sub, go) {
+    for (const [o, v, on] of [['o-credits', 'v-credits', !sub], ['o-abo', 'v-abo', sub]]) { $(o).ariaSelected = on; $(o).tabIndex = on ? 0 : -1; $(v).hidden = !on }
+    if (go) { const y = $('onglets').previousElementSibling, top = (y.hidden ? $('banniere') : y).getBoundingClientRect().bottom + scrollY + 10; if (scrollY > top) scrollTo({ top }) }
   }
   function ladder() {
     const steps = loyalty?.steps.map((s) => [s.purchases, s.percent]) || (open ? [] : PALIERS), n = loyalty?.purchases || 0, next = steps.find(([at]) => at > n), left = next && next[0] - n; $('fidelite').hidden = !steps.length
+    const best = steps.at(-1)?.[1]; $('b-haut').hidden = $('b-bas').hidden = !best; $('b-titre').textContent = best ? T("Jusqu'à −{n} %").replace('{n}', best) : T('Les crédits'); $('o-remise').textContent = best ? $('b-titre').textContent : ''
+    for (const b of document.querySelectorAll('.bande')) b.replaceChildren(...Array.from({ length: 24 }, () => el('span', { textContent: T('Fidélité') })))
     $('f-etat').textContent = !player ? T('Chaque achat compte. La remise se fait toute seule.') : next ? `${T('Tes achats :')} ${n}. ${T(left > 1 ? 'Encore {n} achats avant' : 'Encore un achat avant').replace('{n}', left)} −${next[1]}\u00a0%.` : T('Tu as la remise maximale. Merci !')
     const max = steps.at(-1)?.[0] || 1, bar = $('f-barre'); bar.ariaValueMax = max; bar.ariaValueNow = Math.min(n, max)
     requestAnimationFrame(() => requestAnimationFrame(() => bar.parentElement.style.setProperty('--plein', Math.min(n / max, 1)))) // après l'affichage, pour que la barre se remplisse sous les yeux
     $('f-paliers').replaceChildren(...steps.map(([at, percent]) => { const li = el('li', { className: n >= at ? 'atteint' : next?.[0] === at ? 'suivant' : '' }, el('b', { textContent: `−${percent} %` }), el('span', {}, String(at), el('em', { textContent: T('{n} achats').replace('{n}', '') }))); li.style.setProperty('--x', at / max); return li }))
   }
-  function draw() { ladder(); $('grille').replaceChildren(...items.map(card)); basket(); identity() }
+  function draw() { ladder(); $('grille').replaceChildren(...items.filter((p) => !p.sub).map(card)); subscription(); basket(); identity() }
 
   // Le pack gratuit ne passe ni par le panier ni par Tebex : l'API le livre tout de suite.
   async function claim(p) {
@@ -61,7 +85,7 @@
   function basket() {
     if (open) cart = cart.filter((c) => find(c.id)?.price && !find(c.id).sub); const rows = open ? cart : []
     $('nombre').textContent = rows.reduce((n, c) => n + c.qty, 0)
-    $('lignes').replaceChildren(...(rows.length ? rows.map((c) => { const p = find(c.id), step = (n) => () => { c.qty += n; if (c.qty < 1) cart = cart.filter((x) => x !== c); save() }; return el('div', { className: 'ligne' }, image(p), el('strong', { textContent: T(p.name) }), el('span', { textContent: money(cost(p)) }), el('div', { className: 'quantite' }, el('button', { type: 'button', textContent: '−', ariaLabel: T('Retirer un'), onclick: step(-1) }), el('b', { textContent: c.qty }), el('button', { type: 'button', textContent: '+', ariaLabel: T('Ajouter un'), disabled: !!p.one, onclick: step(1) }))) }) : [el('p', { textContent: T(open ? 'Ton panier est vide.' : 'La boutique ouvre bientôt. Rejoins le Discord pour être prévenu.') })]))
+    $('lignes').replaceChildren(...(rows.length ? rows.map((c) => { const p = find(c.id), step = (n) => () => { c.qty += n; if (c.qty < 1) cart = cart.filter((x) => x !== c); save() }; return el('div', { className: 'ligne' }, image(p), el('strong', { textContent: p.credits ? `${count(p.credits)} ${T('crédits')}` : T(p.name) }), el('span', { textContent: money(cost(p)) }), el('div', { className: 'quantite' }, el('button', { type: 'button', textContent: '−', ariaLabel: T('Retirer un'), onclick: step(-1) }), el('b', { textContent: c.qty }), el('button', { type: 'button', textContent: '+', ariaLabel: T('Ajouter un'), disabled: !!p.one, onclick: step(1) }))) }) : [el('p', { textContent: T(open ? 'Ton panier est vide.' : 'La boutique ouvre bientôt. Rejoins le Discord pour être prévenu.') })]))
     $('total').textContent = rows.length ? `${T('Total')} : ${money(rows.reduce((n, c) => n + cost(find(c.id)) * c.qty, 0))}${off() ? ` (−${off()} %)` : ''}` : ''; $('payer').hidden = !rows.length; $('payer').textContent = T(player ? 'Payer avec Tebex' : 'Me connecter pour payer')
   }
   $('payer').onclick = async () => {
@@ -96,6 +120,8 @@
   const shut = () => { root.classList.remove('menu'); $('ouvrir').setAttribute('aria-expanded', false); $('ouvrir').textContent = T('Menu') }
   $('ouvrir').onclick = () => { const o = root.classList.toggle('menu'); $('ouvrir').setAttribute('aria-expanded', o); $('ouvrir').textContent = T(o ? 'Fermer' : 'Menu') }
   $('compte').onclick = () => { shut(); account() }; $('panier').onclick = () => { shut(); $('d-panier').showModal() }
+  $('o-credits').onclick = () => tab(false, true); $('o-abo').onclick = $('decouvrir').onclick = () => tab(true, true)
+  $('onglets').onkeydown = (e) => { if (/^Arrow(Left|Right)$/.test(e.key) && e.target.role === 'tab' && !$('o-abo').hidden) { const sub = e.target.id === 'o-credits'; tab(sub, true); $(sub ? 'o-abo' : 'o-credits').focus() } }
   for (const d of document.querySelectorAll('dialog')) d.onclick = (e) => { if (e.target === d) d.close() }
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut() })
   Langue.quand(() => { draw(); notice($('annonce').dataset.fr, $('annonce').className === 'bien'); shut() })

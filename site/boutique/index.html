@@ -16,11 +16,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=16">
-<link rel="stylesheet" href="boutique/boutique.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="boutique/boutique.css?v=17">
 </head>
 <body class="boutique">
-<script src="blasons.js?v=16"></script>
+<script src="blasons.js?v=17"></script>
+<nav id="rail" aria-label="Site">
+  <a href="./" class="tete" aria-label="Accueil"><svg class="embleme" aria-hidden="true"><use href="#embleme"/></svg></a>
+  <a href="./"><svg class="kamon" aria-hidden="true"><use href="#k-escouade"/></svg><span>Serveur</span></a>
+  <a href="boutique/" aria-current="page"><svg class="kamon" aria-hidden="true"><use href="#k-coffre"/></svg><span>Boutique</span></a>
+  <a href="./#grades"><svg class="kamon" aria-hidden="true"><use href="#k-duel"/></svg><span>Rangs</span></a>
+  <a href="./#aube"><svg class="kamon" aria-hidden="true"><use href="#k-quete"/></svg><span>Jouer</span></a>
+  <a href="https://discord.gg/5MHdHw4g5U" target="_blank" rel="noopener"><svg class="kamon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v3h3V9zm7 0v3h3V9z" fill-rule="evenodd"/></svg><span>Discord</span></a>
+</nav>
 <header>
   <a href="./" class="marque"><svg class="embleme" aria-hidden="true"><use href="#embleme"/></svg><span>Kimetsu Pandora</span></a>
   <button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -30,24 +38,33 @@
   </nav>
   <div id="langues" role="group" aria-label="Langue"><button type="button" lang="fr" title="Français">FR</button><button type="button" lang="en" title="English">EN</button><button type="button" lang="de" title="Deutsch">DE</button><button type="button" lang="es" title="Español">ES</button></div>
   <button id="son" type="button" aria-pressed="false">Allumer le son</button>
-  <button id="panier" class="bouton launcher" type="button"><span>Panier</span><b id="nombre">0</b></button>
 </header>
 
 <main>
-<section id="accueil">
-  <div><h1>Les crédits</h1><p>Une seule monnaie à dépenser en jeu, dans les caisses. Tout ce qui compte se gagne aussi en jouant.</p></div>
-  <ol><li>Connecte-toi avec le code reçu en jeu.</li><li>Paie avec Tebex, par carte ou PayPal.</li><li>Reçois tes crédits en jeu, même déconnecté.</li></ol>
-</section>
+<section id="banniere"><div class="bande" aria-hidden="true"></div><div class="dit"><p id="b-haut">Sur tous les packs de crédits</p><h1 id="b-titre"></h1><p id="b-bas">Plus tu achètes, moins tu paies</p></div><div class="bande" aria-hidden="true"></div></section>
 <p id="annonce" role="status" hidden></p>
+<div id="onglets"><div role="tablist" aria-label="Boutique"><button id="o-credits" type="button" role="tab" aria-controls="v-credits" aria-selected="true"><img src="boutique/articles/gratuit.webp" alt="" width="34" height="34"><span>Crédits</span><small id="o-remise"></small></button><button id="o-abo" type="button" role="tab" aria-controls="v-abo" aria-selected="false" tabindex="-1"><img src="boutique/articles/abonnement.webp" alt="" width="34" height="34"><span>Abonnement</span></button></div><button id="panier" type="button">Mon panier<b id="nombre">0</b></button></div>
+
+<div id="v-credits" role="tabpanel" aria-labelledby="o-credits">
+<section><h2>Remplis ta <em>bourse.</em></h2><p class="sert">Paie avec Tebex, reçois tes crédits en jeu, même déconnecté.</p><div id="grille"></div></section>
 <section id="fidelite" aria-labelledby="t-fidelite" hidden><h2 id="t-fidelite">Plus tu achètes, moins tu paies</h2><p id="f-etat"></p><div id="f-barre" role="progressbar" aria-labelledby="t-fidelite" aria-describedby="f-etat" aria-valuemin="0"><i></i><img src="boutique/articles/gratuit.webp" alt="" width="60" height="60"></div><ol id="f-paliers"></ol></section>
-<section id="grille" aria-label="Packs de crédits"></section>
+<section class="usages"><h2>Une fois en jeu, <em>à toi de choisir.</em></h2><ul>
+  <li><div class="vue raretes"><img src="boutique/articles/pack-6.webp" alt="" width="720" height="720" loading="lazy"><p><i style="--c:#9aa3b5">Commun</i><i style="--c:#3fbf4f">Peu commun</i><i style="--c:#3aa9d8">Rare</i><i style="--c:#c040d8">Épique</i><i style="--c:#e0a030">Légendaire</i></p></div><h3>Ouvre des caisses.</h3><p>Une, trois ou cinq d'un coup. Chaque caisse affiche la chance exacte de chaque objet.</p></li>
+  <li><div class="vue"><img src="boutique/articles/pack-4.webp" alt="" width="720" height="720" loading="lazy"></div><h3>Vends au marché.</h3><p>Un objet en trop ? Fixe ton prix et vends-le aux autres joueurs, même quand tu es déconnecté.</p></li>
+  <li><div class="vue"><img src="boutique/articles/pack-5.webp" alt="" width="720" height="720" loading="lazy"></div><h3>Échange ou offre.</h3><p>Propose des objets et des crédits en direct, ou fais un cadeau à un ami.</p></li></ul></section>
+<section class="appel"><img src="boutique/articles/abonnement.webp" alt="" width="720" height="720" loading="lazy"><h2>Des crédits <em>chaque jour.</em></h2><button id="decouvrir" type="button" class="bouton">Voir l'abonnement</button></section>
+</div>
+
+<div id="v-abo" role="tabpanel" aria-labelledby="o-abo" hidden><section id="abo"></section></div>
+
+<section class="confiance"><div><h2>Paie <em>tranquille.</em></h2><p>Tebex encaisse le paiement et s'occupe des factures et des remboursements. Le serveur ne voit jamais ta carte.</p></div><ol><li>Connecte-toi avec le code reçu en jeu.</li><li>Paie avec Tebex, par carte ou PayPal.</li><li>Reçois tes crédits en jeu, même déconnecté.</li></ol></section>
 </main>
 <footer>Paiement encaissé par Tebex, qui se charge des factures et des remboursements. Serveur de fans non officiel, non affilié aux ayants droit de Demon Slayer ni à nanos world.</footer>
 
 <dialog id="d-panier" aria-labelledby="t-panier"><form method="dialog"><h2 id="t-panier">Panier</h2><button class="fermer">Fermer</button></form><div id="lignes"></div><p id="total"></p><button id="payer" class="bouton" type="button">Payer avec Tebex</button><p class="erreur" role="alert"></p></dialog>
 <dialog id="d-compte" aria-labelledby="t-compte"><form method="dialog"><h2 id="t-compte">Me connecter</h2><button class="fermer">Fermer</button></form><div id="identite"></div><p class="erreur" role="alert"></p></dialog>
-<script src="langues.js?v=16"></script>
-<script src="son.js?v=16"></script>
-<script src="boutique/boutique.js?v=16"></script>
+<script src="langues.js?v=17"></script>
+<script src="son.js?v=17"></script>
+<script src="boutique/boutique.js?v=17"></script>
 </body>
 </html>

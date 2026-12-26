@@ -16,11 +16,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="boutique/boutique.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="boutique/boutique.css?v=19">
 </head>
 <body class="boutique">
-<script src="blasons.js?v=18"></script>
+<script src="blasons.js?v=19"></script>
 <nav id="rail" aria-label="Site">
   <a href="./" class="tete" aria-label="Accueil"><svg class="embleme" aria-hidden="true"><use href="#embleme"/></svg></a>
   <a href="./"><svg class="kamon" aria-hidden="true"><use href="#k-escouade"/></svg><span>Serveur</span></a>
@@ -41,7 +41,7 @@
 </header>
 
 <main>
-<section id="banniere"><div class="bande" aria-hidden="true"></div><div class="dit"><p id="b-haut">Sur tous les packs de crédits</p><h1 id="b-titre"></h1><p id="b-bas">Plus tu achètes, moins tu paies</p></div><div class="bande" aria-hidden="true"></div></section>
+<section id="banniere"><canvas class="feu" aria-hidden="true" data-image="1890,640" data-garde="1385,166" data-pointe="1140,508" data-place=".7,.62"></canvas><div class="bande" aria-hidden="true"></div><div class="dit"><p id="b-haut">Sur tous les packs de crédits</p><h1 id="b-titre"></h1><p id="b-bas">Plus tu achètes, moins tu paies</p></div><div class="bande" aria-hidden="true"></div></section>
 <p id="annonce" role="status" hidden></p>
 <div id="onglets"><div role="tablist" aria-label="Boutique"><button id="o-credits" type="button" role="tab" aria-controls="v-credits" aria-selected="true"><img src="boutique/articles/gratuit.webp" alt="" width="34" height="34"><span>Crédits</span><small id="o-remise"></small></button><button id="o-abo" type="button" role="tab" aria-controls="v-abo" aria-selected="false" tabindex="-1"><img src="boutique/articles/abonnement.webp" alt="" width="34" height="34"><span>Abonnement</span></button></div><button id="panier" type="button">Mon panier<b id="nombre">0</b></button></div>
 
@@ -63,8 +63,9 @@
 
 <dialog id="d-panier" aria-labelledby="t-panier"><form method="dialog"><h2 id="t-panier">Panier</h2><button class="fermer">Fermer</button></form><div id="lignes"></div><p id="total"></p><button id="payer" class="bouton" type="button">Payer avec Tebex</button><p class="erreur" role="alert"></p></dialog>
 <dialog id="d-compte" aria-labelledby="t-compte"><form method="dialog"><h2 id="t-compte">Me connecter</h2><button class="fermer">Fermer</button></form><div id="identite"></div><p class="erreur" role="alert"></p></dialog>
-<script src="langues.js?v=18"></script>
-<script src="son.js?v=18"></script>
-<script src="boutique/boutique.js?v=18"></script>
+<script src="feu.js?v=19"></script>
+<script src="langues.js?v=19"></script>
+<script src="son.js?v=19"></script>
+<script src="boutique/boutique.js?v=19"></script>
 </body>
 </html>

@@ -23,6 +23,16 @@ Caddy crée et renouvelle le certificat HTTPS tout seul. Pour un nom de domaine,
 sudo git -C /var/www/pandorasite pull
 ```
 
+Si le `Caddyfile` a changé, refaire aussi les deux dernières commandes de l'installation.
+
+## La boutique (`site/boutique/`)
+
+Une page simple qui ne vend que des packs de crédits. Le moteur (compte, panier, Tebex, livraison en jeu) est dans le dossier `saas/` du dépôt du jeu ; Caddy lui passe tout ce qui n'est pas un fichier du site. Tant qu'il n'est pas installé ou relié à Tebex, la page affiche « La boutique ouvre bientôt » et rien ne s'achète.
+
+- Les packs, leurs prix et leurs descriptions se gèrent chez Tebex, et ce que chacun donne en jeu dans le tableau de bord du moteur (`/connexion`). Le site doit s'y appeler « Kimetsu » (adresse `kimetsu`).
+- Un pack à 0 € devient le pack gratuit : récupéré sans panier, une fois par joueur.
+- `boutique/articles/` : les images de pièces, attribuées du pack le moins cher au plus cher.
+
 ## Les boutons « launcher » et « whitelist »
 
 Leurs liens sont dans `LIENS`, en haut de `site/page.js`. Un lien vide affiche « bientôt » sur le bouton.

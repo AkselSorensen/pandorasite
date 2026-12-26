@@ -1,5 +1,20 @@
 vps-3cd22a47.vps.ovh.net {
-	root * /var/www/pandorasite/site
 	encode gzip
-	file_server
+	root * /var/www/pandorasite/site
+
+	# La boutique : Tebex et Steam renvoient les joueurs vers /s/kimetsu/…, l'adresse connue du moteur ; la vraie page est /boutique/.
+	redir /s/kimetsu /boutique/
+	redir /s/kimetsu/ /boutique/?{query}
+	redir /s/kimetsu/merci /boutique/?merci=1
+	redir /s/kimetsu/compte /boutique/?compte=1
+	redir /s/kimetsu/login /boutique/?erreur=steam
+
+	# Les fichiers du site d'abord ; tout le reste (/api, /webhooks, tableau de bord /connexion) va au moteur de la boutique, s'il est installé.
+	@site file {path} {path}/index.html
+	handle @site {
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
 }

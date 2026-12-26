@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutique Kimetsu Pandora</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<meta name="description" content="Les crédits du serveur Kimetsu Pandora, avec un pack gratuit pour commencer. Paiement par Tebex, livraison en jeu.">
+<meta name="theme-color" content="#e2203c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serveur RP Demon Slayer sur nanos world">
+<meta property="og:title" content="La boutique de Kimetsu Pandora">
+<meta property="og:description" content="Des crédits à dépenser en jeu, avec un pack gratuit pour commencer. Paiement par Tebex.">
+<meta property="og:url" content="https://vps-3cd22a47.vps.ovh.net/boutique/">
+<meta property="og:image" content="https://vps-3cd22a47.vps.ovh.net/assets/carte-boutique.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="boutique/boutique.css?v=14">
+</head>
+<body class="boutique">
+<script src="blasons.js?v=14"></script>
+<header>
+  <a href="./" class="marque"><svg class="embleme" aria-hidden="true"><use href="#embleme"/></svg><span>Kimetsu Pandora</span></a>
+  <button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Navigation">
+    <a href="./">Le serveur</a>
+    <button id="compte" type="button">Me connecter</button>
+  </nav>
+  <div id="langues" role="group" aria-label="Langue"><button type="button" lang="fr" title="Français">FR</button><button type="button" lang="en" title="English">EN</button><button type="button" lang="de" title="Deutsch">DE</button><button type="button" lang="es" title="Español">ES</button></div>
+  <button id="son" type="button" aria-pressed="false">Allumer le son</button>
+  <button id="panier" class="bouton launcher" type="button"><span>Panier</span><b id="nombre">0</b></button>
+</header>
+
+<main>
+<section id="accueil">
+  <div><h1>Les crédits</h1><p>Une seule monnaie à dépenser en jeu, dans les caisses. Tout ce qui compte se gagne aussi en jouant.</p></div>
+  <ol><li>Connecte-toi avec le code reçu en jeu.</li><li>Paie avec Tebex, par carte ou PayPal.</li><li>Reçois tes crédits en jeu, même déconnecté.</li></ol>
+</section>
+<p id="annonce" role="status" hidden></p>
+<section id="grille" aria-label="Packs de crédits"></section>
+</main>
+<footer>Paiement encaissé par Tebex, qui se charge des factures et des remboursements. Serveur de fans non officiel, non affilié aux ayants droit de Demon Slayer ni à nanos world.</footer>
+
+<dialog id="d-panier" aria-labelledby="t-panier"><form method="dialog"><h2 id="t-panier">Panier</h2><button class="fermer">Fermer</button></form><div id="lignes"></div><p id="total"></p><button id="payer" class="bouton" type="button">Payer avec Tebex</button><p class="erreur" role="alert"></p></dialog>
+<dialog id="d-compte" aria-labelledby="t-compte"><form method="dialog"><h2 id="t-compte">Me connecter</h2><button class="fermer">Fermer</button></form><div id="identite"></div><p class="erreur" role="alert"></p></dialog>
+<script src="langues.js?v=14"></script>
+<script src="son.js?v=14"></script>
+<script src="boutique/boutique.js?v=14"></script>
+</body>
+</html>

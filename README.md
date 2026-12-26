@@ -31,6 +31,8 @@ Une page simple qui ne vend que des packs de crédits. Le moteur (compte, panier
 
 - Les packs, leurs prix et leurs descriptions se gèrent chez Tebex, et ce que chacun donne en jeu dans le tableau de bord du moteur (`/connexion`). Le site doit s'y appeler « Kimetsu » (adresse `kimetsu`).
 - Un pack à 0 € devient le pack gratuit : récupéré sans panier, une fois par joueur.
+- Un pack de type abonnement a sa propre carte et se paie seul. Pour des crédits chaque jour, lui donner dans le tableau de bord l'action « Donner de la monnaie de caisses chaque jour ».
+- La fidélité (−10 % dès 2 achats, jusqu'à −50 % dès 10) s'active dans le tableau de bord, page Tebex. Elle ne vaut pas pour les abonnements.
 - `boutique/articles/` : les images de pièces, attribuées du pack le moins cher au plus cher.
 
 ## Les boutons « launcher » et « whitelist »

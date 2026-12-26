@@ -8,13 +8,37 @@
   "news": [
     {
       "date": "2026-12-26",
-      "titre": { "fr": "La boutique arrive", "en": "The shop is coming", "de": "Der Shop kommt", "es": "Llega la tienda" },
-      "texte": { "fr": "Des packs de crédits, un pack gratuit, un abonnement et une remise fidélité.", "en": "Credit packs, a free pack, a subscription and a loyalty discount.", "de": "Credit-Pakete, ein Gratis-Paket, ein Abo und ein Treuerabatt.", "es": "Packs de créditos, un pack gratis, una suscripción y un descuento por fidelidad." }
+      "titre": {
+        "fr": "La boutique arrive",
+        "en": "The shop is coming",
+        "de": "Der Shop kommt",
+        "es": "Llega la tienda"
+      },
+      "texte": {
+        "fr": "Des packs de crédits, un pack gratuit, un abonnement et une remise fidélité.",
+        "en": "Credit packs, a free pack, a subscription and a loyalty discount.",
+        "de": "Credit-Pakete, ein Gratis-Paket, ein Abo und ein Treuerabatt.",
+        "es": "Packs de créditos, un pack gratis, una suscripción y un descuento por fidelidad."
+      },
+      "image": "assets/actu-boutique.webp",
+      "lien": "shop"
     },
     {
       "date": "2026-12-25",
-      "titre": { "fr": "Le site est en ligne", "en": "The website is live", "de": "Die Website ist online", "es": "La web ya está en línea" },
-      "texte": { "fr": "Découvre les pouvoirs, les rangs et les activités du serveur.", "en": "Discover the powers, the ranks and what to do on the server.", "de": "Entdecke die Kräfte, die Ränge und die Aktivitäten des Servers.", "es": "Descubre los poderes, los rangos y las actividades del servidor." }
+      "titre": {
+        "fr": "Le site est en ligne",
+        "en": "The website is live",
+        "de": "Die Website ist online",
+        "es": "La web ya está en línea"
+      },
+      "texte": {
+        "fr": "Découvre les pouvoirs, les rangs et les activités du serveur.",
+        "en": "Discover the powers, the ranks and what to do on the server.",
+        "de": "Entdecke die Kräfte, die Ränge und die Aktivitäten des Servers.",
+        "es": "Descubre los poderes, los rangos y las actividades del servidor."
+      },
+      "image": "assets/actu-site.webp",
+      "lien": "site"
     }
   ]
 }
